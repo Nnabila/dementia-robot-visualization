@@ -288,3 +288,360 @@ main {
     transition: none !important;
   }
 }
+
+
+
+/* =====================================
+   HOMEPAGE HERO ENHANCEMENTS
+===================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(
+    125deg,
+    #f0f9ff 0%,
+    #f5f3ff 52%,
+    #e8f7f5 100%
+  );
+  padding: 65px 45px;
+}
+
+/* Decorative floating shapes */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.45;
+  animation: floatShape 8s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 220px;
+  height: 220px;
+  background: #c4b5fd;
+  top: -90px;
+  right: 12%;
+}
+
+.shape-2 {
+  width: 160px;
+  height: 160px;
+  background: #99f6e4;
+  bottom: -60px;
+  left: 35%;
+  animation-delay: 2s;
+}
+
+.shape-3 {
+  width: 100px;
+  height: 100px;
+  background: #bfdbfe;
+  top: 30%;
+  right: 5%;
+  animation-delay: 4s;
+}
+
+@keyframes floatShape {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-25px) translateX(12px);
+  }
+}
+
+/* Animate hero text */
+.hero-text {
+  animation: fadeSlideUp 1s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating robot illustration */
+.hero-art {
+  animation: robotFloat 5s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Interactive button */
+.hero .button {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.hero .button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(40, 90, 130, 0.18);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floating-shape,
+  .hero-text,
+  .hero-art {
+    animation: none;
+  }
+
+  .hero .button {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 40px 24px;
+    border-radius: 16px;
+  }
+}
+
+
+
+/* =====================================
+   INTERACTIVE VISUALIZATION CARDS
+===================================== */
+
+/* Space between hero and cards */
+.tiles {
+  margin-top: 35px;
+  margin-bottom: 60px;
+  gap: 24px;
+}
+
+/* Modern card styling */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  box-shadow: 0 4px 15px rgba(30, 50, 80, 0.04);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Hover animation */
+.tile:hover {
+  transform: translateY(-10px);
+  border-color: #9a9cf3;
+  box-shadow: 0 18px 40px rgba(75, 90, 150, 0.15);
+}
+
+/* Animate card preview */
+.tile-preview {
+  transition: transform 0.4s ease;
+}
+
+.tile:hover .tile-preview {
+  transform: scale(1.05);
+}
+
+/* Card title animation */
+.tile h2 {
+  transition: color 0.3s ease;
+}
+
+.tile:hover h2 {
+  color: #6864d9;
+}
+
+/* Keyboard accessibility */
+.tile:focus-visible {
+  outline: 3px solid #6864d9;
+  outline-offset: 4px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .tiles {
+    margin-top: 24px;
+    gap: 18px;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile-preview,
+  .tile h2 {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:hover .tile-preview {
+    transform: none;
+  }
+}
+
+
+/* ======================================
+   SCROLL REVEAL ANIMATIONS
+====================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tiles .tile {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+      opacity 1s ease,
+      transform 1s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tiles .tile.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tiles .tile.reveal-visible:hover {
+    transform: translateY(-10px);
+  }
+
+  .tiles .tile:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+
+  .tiles .tile:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+}
+
+
+
+/* ======================================
+   STEP 9 — MODERN NAVIGATION BAR
+====================================== */
+
+/* Sticky glass-style navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e8edf5;
+  box-shadow: 0 4px 20px rgba(30, 41, 59, 0.05);
+}
+
+/* Smooth navigation link effects */
+.nav-links > li > a,
+.nav-links > li > .dropdown-toggle {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Animated underline */
+.nav-links > li > a::after,
+.nav-links > li > .dropdown-toggle::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #6c63ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* Hover effects */
+.nav-links > li > a:hover,
+.nav-links > li > .dropdown-toggle:hover {
+  color: #6c63ff;
+}
+
+.nav-links > li > a:hover::after,
+.nav-links > li > .dropdown-toggle:hover::after,
+.nav-links > li > a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Robot logo hover animation */
+.logo svg {
+  transition: transform 0.35s ease;
+}
+
+.logo:hover svg {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Keep dropdown menu above page content */
+.dropdown-menu {
+  z-index: 1100;
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .nav-links > li > a,
+  .nav-links > li > .dropdown-toggle,
+  .nav-links > li > a::after,
+  .nav-links > li > .dropdown-toggle::after,
+  .logo svg {
+    transition: none;
+  }
+}
+
+
+/* ======================================
+   FIX DOUBLE NAVIGATION UNDERLINES
+====================================== */
+
+/* Remove the original underline/border */
+.nav-links > li > a,
+.nav-links > li > .dropdown-toggle {
+  border-bottom: none;
+  text-decoration: none;
+}
+
+/* Keep only the new animated underline */
+.nav-links > li > a::after,
+.nav-links > li > .dropdown-toggle::after {
+  bottom: -7px;
+  height: 2px;
+}
+
+/* Highlight the active page */
+.nav-links > li > a[aria-current="page"] {
+  color: #6c63ff;
+}

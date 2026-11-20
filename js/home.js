@@ -256,59 +256,197 @@ function drawWordCloudPreview(container, words) {
   text.filter(d => d.x !== undefined)
     .attr("x", d => d.x)
     .attr("y", d => d.y);
+
+    
+  // Interactive word cloud hover effects
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const visibleWords = text.filter(
+    d => d.x !== undefined
+  );
+
+  visibleWords
+    .style("cursor", "pointer")
+    .style("transform-box", "fill-box")
+    .style("transform-origin", "center")
+    .on("mouseenter", function() {
+      d3.select(this)
+        .interrupt()
+        .transition()
+        .duration(reducedMotion ? 0 : 220)
+        .attr("fill", "#e56b93")
+        .attr("font-size", d => d.size * 1.12);
+    })
+    .on("mouseleave", function() {
+      d3.select(this)
+        .interrupt()
+        .transition()
+        .duration(reducedMotion ? 0 : 220)
+        .attr("fill", (d, i) => color(i))
+        .attr("font-size", d => d.size);
+    });
+
+  visibleWords.append("title")
+    .text(d => d.text);
+
 }
 
 //Draws the bubble graph preview.
-function drawBubblePreview(container, studies) {
-  //Creates the SVG and a scale that turns participant counts into circle sizes, with the biggest circle getting a radius of 35.
-  const svg = previewSvg(container);
-  const radius = d3.scaleSqrt([0, d3.max(studies, d => d.participants)], [0, 35]);
 
-  //Draws one circle per study at its x and y position, sized by its number of participants.
-  svg.selectAll("circle")
+function drawBubblePreview(container, studies) {
+  const svg = previewSvg(container);
+
+  const radius = d3.scaleSqrt(
+    [0, d3.max(studies, d => d.participants)],
+    [0, 35]
+  );
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const bubbles = svg.selectAll("circle")
     .data(studies)
     .join("circle")
-      .attr("cx", d => d.x)
-      .attr("cy", d => d.y)
-      .attr("r", d => radius(d.participants))
-      .attr("fill", d => d.color)
-      .attr("stroke", d => d3.color(d.color).darker(0.6))
-      .attr("stroke-width", 1.5);
+    .attr("cx", d => d.x)
+    .attr("cy", d => d.y)
+    .attr("r", d => radius(d.participants))
+    .attr("fill", d => d.color)
+    .attr("stroke", d => d3.color(d.color).darker(0.6))
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer");
+
+  // Show participant counts on hover
+  bubbles.append("title")
+    .text(d => `${d.participants} participants`);
+
+  // Enlarge bubbles when hovered
+  bubbles
+    .on("mouseenter", function(event, d) {
+      d3.select(this)
+        .interrupt()
+        .raise()
+        .transition()
+        .duration(reducedMotion ? 0 : 250)
+        .attr("r", radius(d.participants) * 1.12)
+        .attr("stroke-width", 3);
+    })
+    .on("mouseleave", function(event, d) {
+      d3.select(this)
+        .interrupt()
+        .transition()
+        .duration(reducedMotion ? 0 : 250)
+        .attr("r", radius(d.participants))
+        .attr("stroke-width", 1.5);
+    });
+
+  // Gentle floating movement
+  if (!reducedMotion) {
+    bubbles.each(function(d, i) {
+      const bubble = d3.select(this);
+      const originalY = d.y;
+
+      function floatUp() {
+        bubble
+          .transition()
+          .duration(1800 + i * 250)
+          .ease(d3.easeSinInOut)
+          .attr("cy", originalY - 5)
+          .transition()
+          .duration(1800 + i * 250)
+          .ease(d3.easeSinInOut)
+          .attr("cy", originalY)
+          .on("end", floatUp);
+      }
+
+      floatUp();
+    });
+  }
 }
 
+
 //Draws the matrix preview.
+
 function drawMatrixPreview(container, rows) {
-  //Sets the cell size, measures the grid, and makes a scale that turns each value into a shade of blue.
   const svg = previewSvg(container);
   const cell = 32;
   const gridWidth = rows[0].length * cell;
   const gridHeight = rows.length * cell;
-  const color = d3.scaleSequential([0, 1], t => d3.interpolateBlues(0.12 + 0.68 * t));
 
-  //Creates a group that centers the grid inside the preview.
+  const color = d3.scaleSequential(
+    [0, 1],
+    t => d3.interpolateBlues(0.12 + 0.68 * t)
+  );
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // Center the matrix
   const grid = svg.append("g")
-    .attr("transform", `translate(${(PREVIEW_WIDTH - gridWidth) / 2},${(PREVIEW_HEIGHT - gridHeight) / 2})`);
+    .attr(
+      "transform",
+      `translate(${(PREVIEW_WIDTH - gridWidth) / 2},
+                 ${(PREVIEW_HEIGHT - gridHeight) / 2})`
+    );
 
-  //Draws one cell per value with a black border.
-  grid.selectAll("rect")
-    .data(rows.flatMap((row, r) => row.map((value, c) => ({ r, c, value }))))
+  // Draw individual cells
+  const cells = grid.selectAll("rect")
+    .data(
+      rows.flatMap((row, r) =>
+        row.map((value, c) => ({ r, c, value }))
+      )
+    )
     .join("rect")
-      .attr("x", d => d.c * cell)
-      .attr("y", d => d.r * cell)
-      .attr("width", cell)
-      .attr("height", cell)
-      .attr("fill", d => color(d.value))
-      .attr("stroke", "#000")
-      .attr("stroke-width", 1.5);
+    .attr("x", d => d.c * cell)
+    .attr("y", d => d.r * cell)
+    .attr("width", cell)
+    .attr("height", cell)
+    .attr("fill", d => color(d.value))
+    .attr("stroke", "#000")
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer");
 
-  //Draws the thicker black border around the whole grid.
+  // Show row, column, and value on hover
+  cells.append("title")
+    .text(d =>
+      `Row ${d.r + 1}, Column ${d.c + 1}: ${d.value}`
+    );
+
+  // Highlight hovered cells
+  cells
+    .on("mouseenter", function() {
+      d3.select(this)
+        .interrupt()
+        .raise()
+        .transition()
+        .duration(reducedMotion ? 0 : 180)
+        .attr("stroke", "#6c63ff")
+        .attr("stroke-width", 3)
+        .attr("opacity", 0.8);
+    })
+    .on("mouseleave", function() {
+      d3.select(this)
+        .interrupt()
+        .transition()
+        .duration(reducedMotion ? 0 : 180)
+        .attr("stroke", "#000")
+        .attr("stroke-width", 1.5)
+        .attr("opacity", 1);
+    });
+
+  // Outer matrix border
   grid.append("rect")
     .attr("width", gridWidth)
     .attr("height", gridHeight)
     .attr("fill", "none")
     .attr("stroke", "#000")
-    .attr("stroke-width", 2.5);
+    .attr("stroke-width", 2.5)
+    .style("pointer-events", "none");
 }
+
 
 //Creates an SVG that uses the shared 240 by 140 preview grid.
 function previewSvg(container) {
@@ -333,4 +471,47 @@ function add(parent, tag, attrs) {
   const node = parent.append(tag);
   for (const [name, value] of Object.entries(attrs)) node.attr(name, value);
   return node;
+
+}
+
+
+// ======================================
+// SCROLL REVEAL ANIMATIONS
+// ======================================
+
+function initializeScrollAnimations() {
+  const cards = document.querySelectorAll(".tiles .tile");
+
+  if (!cards.length) return;
+
+  if (
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    cards.forEach(card => card.classList.add("reveal-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  cards.forEach(card => observer.observe(card));
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeScrollAnimations
+  );
+} else {
+  initializeScrollAnimations();
 }
