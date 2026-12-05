@@ -11,10 +11,16 @@ export class WordCloud {
     this.config = {
       file1: options.file1 || "file1.txt",
       file2: options.file2 || "file2.txt",
+      file3: options.file3 || "file3.txt",
+      file4: options.file4 || "file4.txt",
+      file5: options.file5 || "file5.txt",
       label1: options.label1 || "File 1 Only",
       label2: options.label2 || "File 2 Only",
-      labelBoth: options.labelBoth || "Both Files",
-      colors: options.colors || ["#1f77b4", "#ff7f0e", "#2ca02c"],
+      label3: options.label3 || "File 3 Only",
+      label4: options.label4 || "File 4 Only",
+      label5: options.label5 || "File 5 Only",
+      labelBoth: options.labelBoth || ">1 File",
+      colors: options.colors || ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"],
       width: options.width || 800,
       height: options.height || 500,
       maxWords: options.maxWords || 150
@@ -23,8 +29,10 @@ export class WordCloud {
     this.categories = [
       { key: "file1", label: this.config.label1, color: this.config.colors[0] },
       { key: "file2", label: this.config.label2, color: this.config.colors[1] },
-      { key: "both",  label: this.config.labelBoth, color: this.config.colors[2] }
-    ];
+      { key: "file3", label: this.config.label3, color: this.config.colors[2] },
+      { key: "file4", label: this.config.label4, color: this.config.colors[3] },
+      { key: "file5", label: this.config.label5, color: this.config.colors[4] },
+{ key: "both", label: this.config.labelBoth, color: "#17becf" }    ];
 
     this.colorScale = d3.scaleOrdinal()
       .domain(this.categories.map(c => c.key))
@@ -58,43 +66,38 @@ export class WordCloud {
   }
 
   async loadAndRender() {
-    const [text1, text2] = await Promise.all([
-      d3.text(this.config.file1),
-      d3.text(this.config.file2)
-    ]);
+const files = Array.from(
+  { length: 5 },
+  (_, index) => this.config[`file${index + 1}`]
+);
+const texts = await Promise.all(files.map(file => d3.text(file)));
+const wordMap = new Map();
 
-    const words1 = text1.trim().split(/\s+/).filter(Boolean);
-    const words2 = text2.trim().split(/\s+/).filter(Boolean);
-    const wordMap = new Map();
+texts.forEach((text, fileIndex) => {
+  text.trim().split(/\s+/).filter(Boolean).forEach(word => {
+    if (!wordMap.has(word)) {
+      wordMap.set(word, { text: word, counts: Array(5).fill(0) });
+    }
+    wordMap.get(word).counts[fileIndex] += 1;
+  });
+});
 
-    words1.forEach(w => {
-      const entry = wordMap.get(w) || { text: w, count1: 0, count2: 0 };
-      entry.count1 += 1;
-      wordMap.set(w, entry);
-    });
+const combinedWords = Array.from(wordMap.values())
+  .map(({ text, counts }) => {
+    const presentIn = counts
+      .map((count, index) => count > 0 ? index : -1)
+      .filter(index => index !== -1);
 
-    words2.forEach(w => {
-      const entry = wordMap.get(w) || { text: w, count1: 0, count2: 0 };
-      entry.count2 += 1;
-      wordMap.set(w, entry);
-    });
-
-    const combinedWords = Array.from(wordMap.values())
-      .map(d => {
-        let source = "both";
-        if (d.count1 > 0 && d.count2 === 0) source = "file1";
-        else if (d.count2 > 0 && d.count1 === 0) source = "file2";
-
-        return {
-          text: d.text,
-          count1: d.count1,
-          count2: d.count2,
-          total: d.count1 + d.count2,
-          source
-        };
-      })
-      .sort((a, b) => b.total - a.total)
-      .slice(0, this.config.maxWords);
+    return {
+      text,
+      counts,
+      total: counts.reduce((sum, count) => sum + count, 0),
+source: presentIn.length > 1
+  ? "both"
+  : `file${presentIn[0] + 1}`    };
+  })
+  .sort((a, b) => b.total - a.total)
+  .slice(0, this.config.maxWords);
 
     const maxCount = d3.max(combinedWords, d => d.total) || 1;
     const fontSizeScale = d3.scaleSqrt()
@@ -115,7 +118,13 @@ export class WordCloud {
   draw(placedWords) {
     const root = d3.select(this.shadow);
     const tooltip = root.select(".tooltip");
-
+const files = [
+  this.config.file1,
+  this.config.file2,
+  this.config.file3,
+  this.config.file4,
+  this.config.file5
+];
     const wordElements = root.select(".canvas")
       .append("svg")
       .attr("width", this.config.width)
@@ -134,14 +143,16 @@ export class WordCloud {
       .text(d => d.text)
       .on("mouseover", (event, d) => {
         d3.select(event.currentTarget).style("font-weight", "bold");
-        tooltip
-          .style("opacity", 1)
-          .html(`
-            <strong>${d.text}</strong><br/>
-            ${this.config.file1}: ${d.count1}<br/>
-            ${this.config.file2}: ${d.count2}<br/>
-            Total: ${d.total}
-          `);
+tooltip.style("opacity", 1).html(""); //tooltip.html("");
+tooltip.append("strong").text(d.text);
+tooltip.append("br");
+
+files.forEach((file, index) => {
+  tooltip.append("span").text(`${file}: ${d.counts[index]}`);
+  tooltip.append("br");
+});
+
+tooltip.append("span").text(`Total: ${d.total}`);
       })
       .on("mousemove", event => {
         tooltip
