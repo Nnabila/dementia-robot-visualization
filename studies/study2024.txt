@@ -23,7 +23,7 @@ indicating  theme   classification code
 EUnetHTA nomenclature  parentheses
 Dimension  Health problem  current use  technology
 CUR
-What   target population   assessment Target
+   target population   assessment Target
 population   highlighted  SARs
  serve  older adults within geriatric settings  
 special emphasis  individuals experiencing cognitive
@@ -53,7 +53,7 @@ intervention
 Rigaud et al 
 disorders physical disabilities  depression Humanoid
 robots emerged  particularly fitting    significant neurocognitive disorders  Alzheimers disease
-  health conditions   what purpose  
+  health conditions    purpose  
 technology used Utilization    envisioned multifaceted roles  SARs distinguishing several
 usecases  direct care activities ie tasks   
 resident  present
@@ -113,7 +113,7 @@ accompanying persons   facility  well   used
 telemedicine purposes
 Dimension  Description  technical characteristics  
 technology TEC
-What equipment  supplies  needed  use  technology Equipment  supplies needed  use  technology
+ equipment  supplies  needed  use  technology Equipment  supplies needed  use  technology
 B robots appearance according  
  emphasized   robots design 
 promote engagement  older adults  foster acceptance  Nao  Miroki model resembling  small child
@@ -155,7 +155,7 @@ engage  disengage  will Moreover  robots interactions   dynamic adjusting   cogn
 emotional state   residents   resident show
 signs  distress  robots response    lower 
 tone  suggest  later return evidencing  understanding   residents mood  doctor
-What material investments  required  use  tech
+ material investments  required  use  tech
 nology Equipment  supplies needed  use  technology
 B Among  hardware aspects mentioned  essential   use  SARs  necessity   reliable WiFi
 connection within  institution  highlighted foremost
@@ -167,7 +167,7 @@ impractical  us Animator  emphasized
 staff enhancing  practicality  effectiveness 
 Furthermore  robust maintenance system   robot 
 required  address  software malfunctions  mechanical failures   bug fixes  physical repairs
-What specific facilities  required  use  technology
+ specific facilities  required  use  technology
 Equipment  supplies needed  use  technology
 B  adaptation   physical environment 
 robot implementation  noted   critical need  ensure
@@ -176,7 +176,7 @@ obstacles  armchairs   frequently used items
  facility  impede movement Social Life  Adequate space  mentioned   essential 
 just  navigation    appropriately storing 
 robot    use
-What kind  skills  training characteristics  needed 
+ kind  skills  training characteristics  needed 
  personnel using  technology Training  information
 needed  use  technology B While   believed  using  robot   necessitate specialized skills interest  robots  basic operational
 training  suffice Animatorothers highlighted 
@@ -215,7 +215,7 @@ pointed   robots   susceptible  mishandling
 damage  users Alzheimers patients   aggressive
  poke people   canes Nursing 
 Dimension  Clinical effectiveness EFF
-What   effect   technology  generic health related
+   effect   technology  generic health related
 quality  life Health related quality  life
 D  anticipated   robot 
 significantly enhance residents quality  life through
@@ -255,7 +255,7 @@ Overall   optimism  residents embracing
 technology especially   purpose  benefits 
 clearly communicated  experience shows  residents   incredibly receptive  new technology  
 use  properly introduced 
-What special points need   communicated  patients 
+ special points need   communicated  patients 
 improve adherence  social  assistive robots Communication aspects H  emphasized  importance  providing clear  consistent explanations 
 residents  foster acceptance  robots Residents 
  introduced   robot gradually understanding  
@@ -265,7 +265,7 @@ Training might include interactive animations designed
  engaging manner presenting  robot   supportive
 aid rather   unfamiliar entity Animator
 Dimension  Cost  economic evaluation ECO
-What   measured  estimated cost   assessed
+   measured  estimated cost   assessed
 technology Resource utilisation E   perspective   especially   managerial roles
  expense associated  acquiring  maintaining most
 current robots poses  significant challenge  geriatric
@@ -287,8 +287,8 @@ offload    duties allowing us  reallocate
 efforts  effectively across  institution possibly even
 rebalancing task distribution Animator
 Dimension  Ethical aspects ETH
-What   known  estimated benefits  harms 
-patients  implementing   implementing  technology Benefitharm balance F  recognized  robots potential benefits   residents 
+   known  estimated benefits  harms 
+patients  implementing   implementing  technology Benefitharm balance   recognized  robots potential benefits   residents 
 staff  significant advantage noted   robots capacity
  limitless engagement without judgment contrasting
  human limitations  robot offers  impartial
@@ -312,7 +312,7 @@ essence  caregiving  leveraging robotic assistance
 judiciously
   implementation  use   technology affect 
 patients capability  possibility  use autonomy Autonomy
-F  underscored  importance  securing  residents consent prior  interaction   robot
+  underscored  importance  securing  residents consent prior  interaction   robot
  allowing   dictate  level  engagement
  includes respecting   prefer solitude 
 goal isnt  force participation  individuals uninterested
@@ -329,7 +329,7 @@ options  residents empowering   choices often
 constrained   staffs limited availability 
 Doctor
   implementation  use   technology affect
-human dignity Respect  persons F  possibility
+human dignity Respect  persons   possibility
  deceiving residents through  use  social robots 
 discussed Comparing    experience   doll 
  observed  experimented   doll
@@ -341,7 +341,7 @@ potentially infantilizing residents  overly simplistic
 childish interfaces   brought  I  reservations  robots  utilize simplistic  juvenile interfaces   crucial  maintain respect   diminish 
 adults re serving Community Worker
   technology invade  sphere  privacy  
-patient Respect  persons F  concern 
+patient Respect  persons   concern 
 robots infringing  residents privacy  voiced Robots
 must  programmed  engage    residents
  express interest Psychomotor   critical
@@ -382,7 +382,7 @@ support  utilized judiciously offers  significant
 augmentation   resources particularly  light 
 staffing constraints enhancing  ability  deliver 
 tentive care   training
-What kind  involvement has   mobilized  patients
+ kind  involvement has   mobilized  patients
  important others  caregivers Health delivery process C According    engagement
   stakeholders managers  older adults
 OAs families  deemed essential   successful
@@ -397,7 +397,7 @@ clarifying  monitoring staff  tracking individuals
 informed  prepared   robots introduction 
 families   integral   process Families reactions varied   generally open families here
   residents  families    resistant fearing   robot caring   loved  diminishes  personal touch Animator
-What kind  process ensures proposer education 
+ kind  process ensures proposer education 
 training  staff Health delivery process
 G  emphasized  necessity  training
  robot usage including technical aspects   operation charging maintenance  troubleshooting  well 
@@ -421,7 +421,7 @@ desire  reallife trials within  institution re eager
  test  robots  observe  functionality  limitations firsthand Instructor Seeing  testing 
 technology myself  crucial  acceptance Social Life
 
-What management problems  opportunities  attached
+ management problems  opportunities  attached
   technology Management G Setting guidelines
  robot use within  facility  highlighted  important   defining appropriate  inappropriate areas
   presence Robots might  better received  social
@@ -432,7 +432,7 @@ vital Postimplementation ll need  assess whats
 working gauge satisfaction  determine  technologys
 utility  Doctor
 Dimension  Legal aspects LEG
-What do lawsbinding rules require  regard   safety
+ do lawsbinding rules require  regard   safety
   technology      addressed 
 implementing  technology Authorization  safety
 I  underscored  importance  addressing legal considerations  introducing SARs into

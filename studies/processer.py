@@ -33,7 +33,7 @@ patterns_to_remove = [
     r"\band\b", r"\bor\b",  r"\bbut\b", r"\bso\b", r"\bthe\b", r"\bto\b", r"\bis\b", r"though$", r"\bonly\b", r"all$", r"\bwas\b", r"\bwere\b", r"\bwhen\b", r"\bthis\b", r"\bthat\b", r"\bcan\b", r"\bbe\b", r"\bwith\b", r"\bof\b", r"\bindividual\b", r"\bindividual\b", r"\bboth\b", r"\bour\b",   r"\bnot\b",   r"\ball\b",     r"\blike\b",   
     r"\d+",   r"\bmeta\b$", r"\banalysis\b", r"\bsummary\b",  r"^result", r"\banother\b",   r"\bin\b", r"\balso\b", r"\bon\b", r"\bthese\b", r"\bshould\b", r"\bprofessional\b", r"\bprofessionals\b", r"\bcoordinator\b", r"\bassistant\b", r"\bmedical\b", r"\bcould\b", r"\bthem\b",r"\bs\b", r"\bafter\b",r"\bother\b", r"\bhow\b",
  r"\bpwd\b",  r"\bstudy\b",  r"\bstudies\b", r"\bto\b", r"\bthan\b", r"\bwho\b", r"\bdoes\b", r"\bwhich\b",  r"\bhave\b", r"\btwo\b", r"\bby\b",  r"\bno\b", r"\bfor\b", r"\doctor\b", r"\bmanager\b", r"\bnurse\b", r"\btherapist\b", r"\bdirector\b", r"\btable\b", r"\bmore\b", r"\bthose\b",r"\bout\b", r"\babout\b", r"\bF\b",
- r"\bparo\b",  r"\bwe\b",  r"\bhowever\b", r"[^a-zA-Z0-9\s]", r"\ban\b", r"\bare\b", r"\ba\b", r"\bthere\b", r"\bit\b", r"\bits\b", r"\bas\b", r"\btheir\b", r"\bfrom\b", r"\bsuch\b", r"\bone\b",r"\bthree\b", r"\bthey\b", r"\bdid\b", r"\bhad\b", r"\bbeen\b", r"\bsome\b", r"\bup\b", r"\bat\b", r"\bmay\b",
+ r"\bparo\b",  r"\bwe\b",  r"\bhowever\b", r"[^a-zA-Z0-9\s]", r"\ban\b", r"\bare\b", r"\ba\b", r"\bthere\b", r"\bit\b", r"\bits\b", r"\bas\b", r"\btheir\b", r"\bfrom\b", r"\bsuch\b", r"\bone\b",r"\bthree\b", r"\bthey\b", r"\bdid\b", r"\bhad\b", r"\bbeen\b", r"\bsome\b", r"\bup\b", r"\bat\b", r"\bmay\b", r"\bwhat\b",
     r"\[\d+\]",  
 ]
 

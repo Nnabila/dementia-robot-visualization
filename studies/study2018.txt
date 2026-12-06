@@ -1,10 +1,10 @@
  strongest finding   participants 
-  severe agitation  baseline  higher levels  agitation  week  R  F
+  severe agitation  baseline  higher levels  agitation  week  R  
 p Predictors  positive response  less significant Low levels  agitation  baseline
-predicted greater positive behavioural engagement   R  F p 
-fewer observed instances  agitation R  F p  week  whilst greater visual
+predicted greater positive behavioural engagement   R   p 
+fewer observed instances  agitation R   p  week  whilst greater visual
 engagement  predicted   lower levels  agitation  cognitive impairment R 
-F p Less severe cognitive impairment predicted greater pleasure  week  R F p
+ p Less severe cognitive impairment predicted greater pleasure  week  R  p
 
  findings support  suggestion  levels  cognitive impairment  agitation  residents 
 dementia  LTC predict effectiveness   week  intervention  most important finding 
