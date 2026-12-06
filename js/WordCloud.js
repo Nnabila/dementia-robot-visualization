@@ -108,7 +108,7 @@ source: presentIn.length > 1
       .size([this.config.width, this.config.height])
       .words(combinedWords)
       .padding(4)
-      .rotate(() => (Math.random() > 0.5 ? 0 : 90))
+      .rotate(() => 0)
       .font("sans-serif")
       .fontSize(d => fontSizeScale(d.total))
       .on("end", placedWords => this.draw(placedWords))
