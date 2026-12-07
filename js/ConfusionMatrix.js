@@ -1,10 +1,10 @@
-const defaultXValues = ["A", "B", "C", "D", "E"];
-const defaultYValues = ["W", "X", "Y", "Z"];
+const defaultXValues = ["Bradwell et al", "Brecher", "Hudson et al", "Marsilio et al", "McBride et al","Picking and Pike", "Pike et al 1", "Pike et al 2", "Tkatch et al"];
+const defaultYValues = ["Mood & Affect", "Communication &<br>Social Interaction", "Companionship", "Well-being<br>Outcomes"];
 const defaultZValues = [
-  [0.00, 0.00, 0.75, 0.75, 0.00],
-  [0.00, 0.00, 0.75, 0.75, 0.00],
-  [0.75, 0.75, 0.75, 0.75, 0.75],
-  [0.00, 0.00, 0.00, 0.75, 0.00]
+  [1, 1, 1, 1, 1, 1, 0, 1, 0],
+  [0, 0, 1, 1, 1, 1, 1, 1, 0],
+  [0, 0, 1, 0, 0, 0, 1, 1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 1]
 ];
 
 export class ConfusionMatrix {
@@ -24,11 +24,12 @@ export class ConfusionMatrix {
     this.xValues = options.xValues || defaultXValues;
     this.yValues = options.yValues || defaultYValues;
     this.zValues = options.zValues || defaultZValues;
-    this.title = options.title || "Annotated Heatmap";
+    this.xLabel = options.xLabel || "Studies";
+    this.yLabel = options.yLabel || "Features";
     this.height = options.height || 500;
     this.colorscale = options.colorscale || [
-      [0, "#3D9970"],
-      [1, "#001f3f"]
+      [0, "#9EBFC7"],
+      [1, "#393074"]
     ];
 
     this.validateData();
@@ -54,7 +55,7 @@ export class ConfusionMatrix {
           yref: "y",
           x: this.xValues[columnIndex],
           y: this.yValues[rowIndex],
-          text: String(value),
+          text: value > 0.5 ? "✔︎" : "𐄂",
           font: {
             family: "Arial",
             size: 12,
@@ -82,20 +83,26 @@ export class ConfusionMatrix {
       height: this.height,
       autosize: true,
       annotations,
-      xaxis: {
-        ticks: "",
-        side: "top"
-      },
-      yaxis: {
-        ticks: "",
-        autorange: "reversed"
-      },
-      margin: {
-        l: 60,
-        r: 20,
-        t: 60,
-        b: 40
-      }
+xaxis: {
+  title: { text: this.xLabel },
+  ticks: "",
+  side: "top"
+},
+yaxis: {
+  title: {
+    text: this.yLabel,
+    standoff: 20
+  },  ticks: "",
+  autorange: "reversed",
+  automargin: true,
+  tickfont: { size: 12 }
+},
+margin: {
+  l: 220,
+  r: 20,
+  t: 90,
+  b: 40
+}
     };
 
     return globalThis.Plotly.newPlot(this.container, data, layout, {
