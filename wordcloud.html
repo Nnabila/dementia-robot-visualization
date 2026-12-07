@@ -34,17 +34,27 @@
         <li><a href="statistics.html">Statistics</a></li>
       </ul>
     </nav>
-  </header>  <div id="my-wordcloud"></div>
+  </header>  
+    <main>
+    <h1>5-Study Wordcloud</h1>
+    </h1>
+    <div id="my-wordcloud"></div>
+  </main>
 
   <script type="module">
     import { WordCloud } from "./js/WordCloud.js";
 
     new WordCloud("#my-wordcloud", {
-      file1: "study2021.txt",
-      file2: "study2022.txt",
-      label1: "2021 Study",
-      label2: "2022 Study",
-      labelBoth: "Shared Terms",
+      file1: "/studies/study2015.txt",
+      file2: "/studies/study2018.txt",
+      file3: "/studies/study2021.txt",
+      file4: "/studies/study2022.txt",
+      file5: "/studies/study2024.txt",
+      label1: "2015 Study",
+      label2: "2018 Study",
+      label3: "2021 Study",
+      label4: "2022 Study",
+      label5: "2024 Study",
       width: 900,
       height: 550
     });

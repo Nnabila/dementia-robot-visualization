@@ -1,0 +1,568 @@
+Prior knowledge  social  assistance robots
+Most          acquainted  SARs having encountered   reallife
+scenarios    instance  majority  participants  observed robots serving drinks  food  customers  nearby restaurants within  district  
+ watched documentaries  films showing  social
+robots   used  patients  health  
+ settings  subset   individuals    
+ person interactions  SARs   benefited
+ training  using robots implemented interventions
+using  tools  residents  tested  impact 
+ population   context   work  animator
+reflected  experimented   small robot  few years
+back   outcome  quite positive though  havent
+pursued  further since then    
+knowledge  robots except  prior experience  watching
+ sciencefiction films
+Qualitative multidimensional  using 
+HTA framework
+  section  themes emerging   qualitative
+ guided   EUnetHTA conceptual framework
+ described  themes  classified  each   nine
+dimensions   model referring   issue question 
+indicating  theme   classification code  
+EUnetHTA nomenclature  parentheses
+Dimension  Health problem  current use  technology
+CUR
+   target population   assessment Target
+population   highlighted  SARs
+ serve  older adults within geriatric settings  
+special emphasis  individuals experiencing cognitive
+  Evaluation areas   EUnetHTA core model  version 
+Dimensions Key features
+ Health  use  technology CUR Description   technology  therapeutic objective   intervention   standard treatment
+ remedy 
+ Technology description 
+specifications TEC
+Description   technical characteristics   technology  level  maturity  resources
+hardware infrastructure etc  skills required   use
+ Safety SAF Description   risk  undesirable effects caused   technology    prevent 
+manage 
+ Clinical effects EFF Description   effects   intervention   ability  achieve  clinical objectives set  
+intervention   condition quality  life  autonomy  users    conduct  followup
+   involved   intervention
+ Cost  economic evaluation
+ECO
+Description   technologys costs health outcomes  costeffectiveness
+ Ethical issues ETH Description  issues related  ethics  values  using healthcare technology
+ Organizational aspects ORG Description   allocation  resources material artifacts skills knowledge money work culture
+etc needed  implement  technology   organization  healthcare system
+ Patient  societal aspects SOC Description   representations conveyed   intervention    collective level 
+patients  families caregivers  society   whole
+ Legal aspects LEG Description   regulations  laws   taken into account  assessing  technological
+intervention
+Rigaud et al 
+disorders physical disabilities  depression Humanoid
+robots emerged  particularly fitting    significant neurocognitive disorders  Alzheimers disease
+  health conditions    purpose  
+technology used Utilization    envisioned multifaceted roles  SARs distinguishing several
+usecases  direct care activities ie tasks   
+resident  present
+ Facilitating video conferencing  maintain connections  distant family  friends
+b Disseminating information  nursing home events
+Imagine  robot navigating  hallways reminding residents   appointments  activities
+ Today  pm dont forget bingo  happening
+if youre interested  joining echoing  tradition  town criers animator
+c Delivering items   books water  meals
+directly  residents rooms
+d Offering therapeutic  recreational engage
+ments including cognitive stimulation exercises
+ gentle physical activities Envision  mobile
+robot   roam playing music cracking
+jokes encouraging hydration  facilitating
+video calls addressing  gap  activity variety
+especially crucial  weekends Nursing
+
+  envisioned additional roles  SARs
+including
+ Broadcasting reminders  crucial daily tasks 
+hydration
+ Assisting residents  navigating  facility whether
+finding  rooms   location  activities
+ Offering mobility support especially   
+wheelchairs Imagine  robot guiding groups 
+residents providing support    mobility challenges  lean  psychomotor
+
+ Facilitating  movement  residents within 
+facility ensuring   participate  various 
+stitutional activities  guiding visitors
+ Performing nighttime surveillance  hallways 
+promptly address residents needs  emer
+gencies  falls given  reduced staffing levels
+during  hours
+Furthermore  noted  potential  SARs
+ indirect care activities  support  staffs operational
+efficiency Suggested applications included
+ Facilitating communication among care teams 
+transmitting crucial patient information
+ Enhancing telemedicine capabilities  bridging 
+teractions between onsite   remote
+healthcare providers
+Figure  Process  addressing  HTA code overlapping issues
+ Journal  Rehabilitation  Assistive Technologies Engineering
+ Streamlining logistical operations   automating daily tasks  opening curtains assisting 
+housekeeping duties  contributing   institutions ongoing cleaning  disinfection efforts
+Each category   imagined integrating 
+robot  tasks directly related   roles  delegating
+       animators  robot  act  
+coleader  collective activity sessions eg explaining
+ repeating game instructions  persons  charge 
+logistics  robot  handle  transport  storage 
+objects  care assistants  nurses  robots 
+monitor  absence  falls  guide users residents 
+accompanying persons   facility  well   used 
+telemedicine purposes
+Dimension  Description  technical characteristics  
+technology TEC
+ equipment  supplies  needed  use  technology Equipment  supplies needed  use  technology
+B robots appearance according  
+ emphasized   robots design 
+promote engagement  older adults  foster acceptance  Nao  Miroki model resembling  small child
+immediately piques  curiosity  residents Psychomotor  Yet  crucial  SARs   recognizable  robots   echo human form  clearly
+distinguish itself   robotic entity Clinical 
+ Preferred characteristics included  friendly 
+vibrant demeanor   radiate joy  big welcoming smiles Community worker Ideal size recommendations varied   cm   cm  avoid
+intimidation  ensure stability  humanoid size would
+facilitate collaborative interaction Nursing 
+Additionally articulated limbs  suggested  enhance
+ humanlike appearanceRobot features  functions
+Consensus among  highlighted  necessity
+ SARs  offer straightforward usage  programming
+through  intuitive interface  suite  ergonomic considerations  delineated including
+  visually impaired users  robot  facilitate
+interaction via speech featuring  clear  modifiable tone  capability  reiterate instructions 
+utilize speech mirroring natural human language
+ Incorporating  screen  assist   hearing
+impairments allowing textbased communication
+ Ensuring  screen presents information   accessible format accommodating visual impairments
+  mounted   accessible height  wheelchair
+users
+ Adjusting movement  speed  align  
+physical abilities  users  prevent any intimidation
+ accidents Movement must  measured 
+deliberate  avoid startling  residents 
+ training
+Robot behavior Essential   integration  robot
+must exhibit politeness   friendly attitude respecting
+ privacy  personal spaces  residents  includes
+announcing  presence  entering  residents room 
+maintain decorum  imperative  robot inquires before
+entering demonstrating basic etiquette Psychomotor
+ Interaction distances   calibrated 
+comfort engaging residents actively yet sensitively  avoid
+being perceived  forceful  invasive Predefined 
+havioral scripts  empower users   autonomy 
+engage  disengage  will Moreover  robots interactions   dynamic adjusting   cognitive 
+emotional state   residents   resident show
+signs  distress  robots response    lower 
+tone  suggest  later return evidencing  understanding   residents mood  doctor
+ material investments  required  use  tech
+nology Equipment  supplies needed  use  technology
+B Among  hardware aspects mentioned  essential   use  SARs  necessity   reliable WiFi
+connection within  institution  highlighted foremost
+Adequate robot battery life   critical Constantly
+needing  recharge  battery every  hours would 
+impractical  us Animator  emphasized
+ importance  technology interoperability  integration   institutions  call system ensuring
+   event   fall  robot  immediately alert
+staff enhancing  practicality  effectiveness 
+Furthermore  robust maintenance system   robot 
+required  address  software malfunctions  mechanical failures   bug fixes  physical repairs
+ specific facilities  required  use  technology
+Equipment  supplies needed  use  technology
+B  adaptation   physical environment 
+robot implementation  noted   critical need  ensure
+effective usage  robot requires clear pathways 
+obstacles  armchairs   frequently used items 
+ facility  impede movement Social Life  Adequate space  mentioned   essential 
+just  navigation    appropriately storing 
+robot    use
+ kind  skills  training characteristics  needed 
+ personnel using  technology Training  information
+needed  use  technology B While   believed  using  robot   necessitate specialized skills interest  robots  basic operational
+training  suffice Animatorothers highlighted 
+need   specific skill sets  troubleshoot minor issues
+Rigaud et al 
+including routine maintenance loading procedures  bug
+resolution  deployment  robots employing advanced
+operational protocols    Wizard  Oz technique
+demands  sophisticated computer skills
+Dimension  Safety SAF
+ safe   technology  relation   comparator
+Patient safety CEnsuring safety  older adults
+ integration  robots within care environments necessitates rigorous attention  safety considerations Space
+management emerges   critical factor  ensure robots
+navigate freely without posing fall hazards  residents 
+robots stability  reliability  paramount   design
+mandate  eliminate any risk  toppling over  resident 
+presenting pinch points   ensnare fingers 
+design must ensure  robot remains upright even 
+leaned upon avoiding any construction  might pose 
+danger  residents Psychomotor 
+Psychological risks   older adults Concerns 
+raised   potential  robots  induce anxiety 
+residents  cognitive impairment   perceive
+ machines  sentient beings Given  memory
+challenges  residents face distinguishing  robot 
+living entities   confusing potentially leading 
+stress Clinical   Additionally  
+concern  inadvertently setting residents   frustration
+ suggesting activities beyond  capabilities  
+delicate balance  ensuring activities facilitated  
+robot  within  residents ability range  prevent
+feelings  inadequacy Psychomotor 
+Material risks  technology   
+pointed   robots   susceptible  mishandling 
+damage  users Alzheimers patients   aggressive
+ poke people   canes Nursing 
+Dimension  Clinical effectiveness EFF
+   effect   technology  generic health related
+quality  life Health related quality  life
+D  anticipated   robot 
+significantly enhance residents quality  life through
+various means  has  potential  foster inclusion among
+residents particularly benefiting    feel marginalized  robot  engage less active individuals
+encouraging  participation within  community
+Community worker  addressing  responding 
+residents needs  promptlyoften exceeding  capacity  busy staff  alleviate feelings  loneliness
+Given  limited time  robot  offer companionship engaging  conversations residents  eager 
+ Nursing   robot might  serve  
+confidential listener offering  sense  comfort 
+possible  residents might share thoughts   robot
+re hesitant  disclose  us Nursing 
+Moreover   strengthen connections between residents   families through video calls  play 
+critical role  cognitive engagement  robot  favor
+ stimulation  cognitive functions   residents 
+ memory  language  help  involvement  
+person   activity  encouraging  user  imitate 
+ robot Psychomotor 
+Dimension  Social aspects SOC
+ do patients perceive  technology under assessment
+Patients perspectives H  anticipate 
+residents will show initial curiosity  interest toward 
+robot similar   reactions   new pet  robot
+would spark curiosity akin   new animal presence While
+  initially keep  distance  intrigue 
+expected  grow over time Animator  predicted 
+gradual acclimatization   robots presence  residents valuing  nonintrusive company  offers None
+theless perceptions   robot  expected  vary widely
+Opinions will range  skepticism  outright enthusiasm influenced   experiences  health
+conditions Community worker  notable observation
+  anticipated ripple effect where  acceptance
+ interest   resident  influence others 
+fascinating  see   residents engagement  
+robot  pique  interest   peers Instructor
+Overall   optimism  residents embracing 
+technology especially   purpose  benefits 
+clearly communicated  experience shows  residents   incredibly receptive  new technology  
+use  properly introduced 
+ special points need   communicated  patients 
+improve adherence  social  assistive robots Communication aspects H  emphasized  importance  providing clear  consistent explanations 
+residents  foster acceptance  robots Residents 
+ introduced   robot gradually understanding  
+enhances care without supplanting  human touch
+Clinical    offered insights  effective information dissemination  training approaches
+Training might include interactive animations designed 
+ engaging manner presenting  robot   supportive
+aid rather   unfamiliar entity Animator
+Dimension  Cost  economic evaluation ECO
+   measured  estimated cost   assessed
+technology Resource utilisation E   perspective   especially   managerial roles
+ expense associated  acquiring  maintaining most
+current robots poses  significant challenge  geriatric
+institutions budgets  financial outlay   robot
+encompasses    purchase price   ongoing
+ Journal  Rehabilitation  Assistive Technologies Engineering
+maintenance necessary institutional modifications  deployment insurance  further maintenance costs 
+aspects require thorough financial assessment  
+training
+  technology modify  need   technologies
+  use  resources Resource utilization
+D Several participants suggested  robots 
+mitigate  impact  staffing shortages  taking over
+certain responsibilities  technological intervention 
+poised  transform  resources including human labor
+ allocated within care settings Given  limited
+presence  resident areas robots   potential 
+offload    duties allowing us  reallocate 
+efforts  effectively across  institution possibly even
+rebalancing task distribution Animator
+Dimension  Ethical aspects ETH
+   known  estimated benefits  harms 
+patients  implementing   implementing  technology Benefitharm balance   recognized  robots potential benefits   residents 
+staff  significant advantage noted   robots capacity
+ limitless engagement without judgment contrasting
+ human limitations  robot offers  impartial
+presence  wont express displeasure  matter  often
+ summoned Psychomotor  Nevertheless
+   strong consensus   robots role  
+supplementary enhancing human care rather  replacing
+ Tasks delegated   robot     lower
+human valueadd thereby freeing  staff  focus  
+impactful interactions  residents If  robot  take
+over menial tasks  would allow caregivers  mean
+ingful time  residents Community worker Direct
+care tasks particularly  requiring empathy 
+physical contact  emphasized  remain human responsibilities  concept   robot managing feeding
+akin   scene   dystopian film  unthinkable Social
+life   need   oversight 
+highlighted whether  logistical support  therapeutic
+engagement ensuring  robots integration doesnt lead 
+impersonal care  approach seeks  preserve  human
+essence  caregiving  leveraging robotic assistance
+judiciously
+  implementation  use   technology affect 
+patients capability  possibility  use autonomy Autonomy
+  underscored  importance  securing  residents consent prior  interaction   robot
+ allowing   dictate  level  engagement
+ includes respecting   prefer solitude 
+goal isnt  force participation  individuals uninterested
+ engaging Community Worker  
+highlighted  potential  robots  enhance resident
+autonomy  offering continuous availability  robot
+ alleviate  conflict between personal autonomy
+beneficence  equity  supporting residents  making
+informed decisions potentially through  simple person
+alized choice algorithm  luxury often unaffordable 
+institutional settings due  time constraints faced 
+caregivers  instance  robot  daily present menu
+options  residents empowering   choices often
+constrained   staffs limited availability 
+Doctor
+  implementation  use   technology affect
+human dignity Respect  persons   possibility
+ deceiving residents through  use  social robots 
+discussed Comparing    experience   doll 
+ observed  experimented   doll
+leading  mixed reactions   resident  initially
+engaged    if sentient   later treat  indifferently  fluctuation  perception raises concerns
+  psychological impact blurring  lines between
+object  entity Community Worker  issue 
+potentially infantilizing residents  overly simplistic 
+childish interfaces   brought  I  reservations  robots  utilize simplistic  juvenile interfaces   crucial  maintain respect   diminish 
+adults re serving Community Worker
+  technology invade  sphere  privacy  
+patient Respect  persons   concern 
+robots infringing  residents privacy  voiced Robots
+must  programmed  engage    residents
+ express interest Psychomotor   critical
+importance  data security  emphasized  apprehensions regarding  potential misuse  personal information relayed   robot  paramount concern  
+risk  espionage  personal data being vulnerable 
+misuse  external parties  Doctor  
+ concerns   potential   robot   compromised   risk   robot being hijacked 
+threat  cyberattacks remains  real  present danger
+ Doctor
+  factors   prevent  group  person 
+gaining access   technology Justice  equity
+H  advocated  equitable access  
+robot among  interested residents  avoid any sense 
+unfairness   concluding proposition    call 
+establish guidelines   conduct  ethical
+robot use  geriatric settings  practice guide  
+formulated  ensure ethical interactions   robot 
+cluding seeking consent adapting  communication style
+  residents preferences respecting privacy  ensuring equitable engagement across  resident population  Doctor
+Rigaud et al 
+Dimension  Organizational aspects ORG
+   technology affect  current work process
+Health delivery process G  viewed 
+robots integration   boon   operational processes
+emphasizing  potential  streamline  duties 
+enhance resident care  automating  routine tasks
+ robot  significantly reduce  physical  cognitive demands  staff Automating tedious tasks would
+  free   time    alleviate  stress 
+ daily workload fostering   relaxed environment
+Nursing    envisioned   collaborator 
+activities injecting energy  innovation into routine
+engagements  robot capable  introducing music 
+movement into sessions  revolutionize activity programming acting   dynamic cofacilitator Animator
+ overarching sentiment   robotic assistance
+carefully  thoughtfully implemented  bolster staff
+support without supplanting  human element Robotic
+support  utilized judiciously offers  significant
+augmentation   resources particularly  light 
+staffing constraints enhancing  ability  deliver 
+tentive care   training
+ kind  involvement has   mobilized  patients
+ important others  caregivers Health delivery process C According    engagement
+  stakeholders managers  older adults
+OAs families  deemed essential   successful
+implementation   robot   institution  facility
+managers played  pivotal role  management committees support  crucial without  buy efforts 
+futile  must lead  initiative Community Worker
+Staff involvement   critical Respect  staff buy
+  key given staff concerns  surveillance  vital
+ communicate  purpose   technologies upfront
+clarifying  monitoring staff  tracking individuals  
+ goal Community Worker Residents needed  
+informed  prepared   robots introduction 
+families   integral   process Families reactions varied   generally open families here
+  residents  families    resistant fearing   robot caring   loved  diminishes  personal touch Animator
+ kind  process ensures proposer education 
+training  staff Health delivery process
+G  emphasized  necessity  training
+ robot usage including technical aspects   operation charging maintenance  troubleshooting  well 
+ key steps   preparation  conduct  intervention
+sessions using  robotic mediation Staff require initial
+training followed  ongoing sessions  equip new hires
+  knowledge  use  technology effectively
+
+   technology accepted Culture G Many
+ shared positive anecdotes  robots
+highlighting  potential  bridge gaps  care  education  child   ill  participate  class via
+ robot  experiences  highly encouraging
+Social Life   viewed  robot   future
+coworker Collaborating   robot  intriguing 
+likely ll consider  colleagues eventually Nursing
+  concerns  job replacement 
+voiced  thought  being replaced  robots  unsettling Nursing   gradual acceptance process
+ envisioned starting  initial skepticism followed 
+familiarization  acceptance driven   robots appealing design  practicality  expressed 
+desire  reallife trials within  institution re eager
+ test  robots  observe  functionality  limitations firsthand Instructor Seeing  testing 
+technology myself  crucial  acceptance Social Life
+
+ management problems  opportunities  attached
+  technology Management G Setting guidelines
+ robot use within  facility  highlighted  important   defining appropriate  inappropriate areas
+  presence Robots might  better received  social
+areas   private rooms Animator Adjustments
+  keeping doors open  robot visits  suggested
+Ongoing evaluation   robots impact  considered
+vital Postimplementation ll need  assess whats
+working gauge satisfaction  determine  technologys
+utility  Doctor
+Dimension  Legal aspects LEG
+ do lawsbinding rules require  regard   safety
+  technology      addressed 
+implementing  technology Authorization  safety
+I  underscored  importance  addressing legal considerations  introducing SARs into
+geriatric care settings  matter  liability particularly 
+cases where  robot  inadvertently cause harm 
+damage emerged   significant concern  issue 
+liability especially if  robot   cause any harm
+necessitates careful legal scrutiny  appears  legal
+experts  beginning  explore  complex questions
+ doctor
+Comparative   attitudes  perceptions 
+rural  urban nursing home  
+socially assistive robots
+ specific sub  conducted  understand 
+association between  context  work  
+attitudes towards robots  sub focused 
+ Journal  Rehabilitation  Assistive Technologies Engineering
+comparing  views  participants working either  rural
+ urban nursing home settings  examined differences 
+familiarity  robotic technologies levels  acceptance
+perceived barriers potential benefits  ethical concerns
+Urban participants demonstrated  higher level  familiarity  various socially assistive robots compared 
+ rural counterparts Approximately   urban
+participants  identify  describe advanced robots
+  Pepper Nao   indicating  broader exposure  used   later introduced Nao  activities  residents  enjoyed  interactions
+Animator urban  contrast    rural participants recognized basic robotic applications often limited 
+simpler models    basic telepresence robots 
+  familiar   machines  hard  say 
+useful  would  Nursing  rural
+ acceptance  robots varied between  groups
+    urban participants expressing  positive
+attitude towards  integration into elderly care settings
+ highlighted potential benefits   reducing
+workload  providing companionship I find  positive
+robots  help  tasks  serving water reducing 
+workload  staff Clinical   urban
+Meanwhile    rural participants shared  acceptance often expressing reservations   need  
+evidence   benefits before fully embracing  tech
+nology  difficult  imagine   robots  really
+fit into  care routines here Care referent rural
+Significant barriers   use  deployment  robots
+ geriatric care settings  identified   groups
+though  different emphases Around   urban
+participants highlighted concerns related   costs 
+complexity  implementing robotic systems emphasizing
+ need  adequate training  support Training 
+essential without proper introduction  ongoing support
+ technologies  become    burden  
+help  doctor urban Conversely   rural
+participants pointed  challenges related  digital literacy
+  relevance  robots  less technologically advanced
+settings often expressing concerns   usability 
+potential replacement  human caregivers  staff
+might struggle   technologies    over
+whelming Social life  rural
+ groups acknowledged  potential benefits 
+robots     urban participants seeing significant opportunities  enhancing care particularly 
+social  recreational activities Robots  Miroki 
+help alleviate loneliness among residents providing  form
+ interaction  doctor urban  
+  rural participants expressed similar optimism
+suggesting   cautious  gradual introduction 
+robots  ensure proper adaptation  need  introduce
+ slowly ensuring everyone  comfortable Nursing
+home  rural
+Ethical concerns  prevalent across  groups 
+approximately   urban    rural participants
+voicing worries  potential dehumanization  privacy
+issues Urban participants emphasized ensuring  robots
+complement rather  replace human caregivers 
+robot   replace human presence   
+assist never replace Clinical   urban
+Meanwhile rural participants focused   importance 
+maintaining personal connections  caregiving  crucial   personal touch  caregiving  preserved
+robots t replace  Nursing  rural
+   revealed  difference  approach 
+implementing robotic technologies    urban
+participants advocating    experimental  gradual
+integration   start  trials  see  well
+ robots integrate into  care routines Psychomotor
+ urban  contrast   rural participants
+preferred  cautious wellplanned approach  avoid
+overwhelming staff  residents  careful stepstep
+introduction  necessary  t rush  process
+Instructor educator rural
+Comparative  between  
+person interactions  social  assistive robots
+   familiar   concept
+     person interactions
+ socially assistive robots versus  familiar  
+ concept reveals distinct differences  knowledge 
+perceptions   technology
+  person interactions demonstrated
+detailed knowledge  various robots    Nao
+Pepper  telepresence robots  described specific
+functionalities  video conferencing physical assistance
+ interactive games  example  
+mentioned  residents liked   Nao especially 
+activities  quizzes  movements Animator person
+interactions Conversely  familiar   concept
+ without person interactions often expressed cautious
+optimism tempered  concerns  potential limitations
+ ethical issues    participants emphasized
+ need  proper support  introducing robots 
+geriatric care settings  important   introduce
+ technologies slowly ensuring everyone  comfort
+able Care referent familiar   concept
+ groups raised ethical  practical concerns  
+nature  emphasis differed Participants  person
+interactions   focused  practical issues  
+maintenance   potential  robots  supplement 
+ replace human care  crucial  robots assist 
+never replace human caregivers  doctor 
+person interactions Participants familiar   concept    likely  express concerns 
+Rigaud et al 
+ broader implications  introducing robots into care
+environments  worried  issues   privacy
+ potential  dehumanization   need  clear
+guidelines  ensure robots  used ethically  must
+  line between  robot  ourselves  robot 
+ overstep human roles  record private information
+Social life  familiar   concept
+  proposed robot specifications
+ insights gathered  informed  comprehensive set 
+design specifications   envisioned social assistance
+robot detailed   
+  proposals  implementing
+interventions using social  assistive robots 
+geriatric facilities
+Furthermore  feedback provided   has
+led   formulation   strategic framework  implementing SARs within geriatric care environments 
+outlined  
+
