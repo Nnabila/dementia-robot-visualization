@@ -1,48 +1,1234 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Confusion Matrix</title>
+
+  <title>Robotic Pets | Outcome Matrix</title>
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="js/nav.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="20" cy="20" r="18" fill="#fff" stroke="#7b8794" stroke-width="2"/>
-          <rect x="9" y="10.5" width="22" height="19" rx="7.5" fill="#5d646e"/>
-          <ellipse cx="15.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <ellipse cx="24.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z" fill="#fff"/>
-        </svg>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li class="dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="visualizations-menu">Visualizations</button>
-          <ul class="dropdown-menu" id="visualizations-menu">
-            <li><a href="wordcloud.html">Word Cloud</a></li>
-            <li><a href="bubbles.html">Bubble Graph</a></li>
-            <li><a href="matrix.html">Matrix</a></li>
-          </ul>
-        </li>
-        <li><a href="statistics.html">Statistics</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main>
-    <h1>Positive Impacts of Robotic Pets Matrix (Koh et al, 2021)</h1>
-    </h1>
-    <div id="matrix-plot" role="img" aria-label="Heatmap matrix"></div>
-  </main>
-  <script type="module">
-    import { ConfusionMatrix } from "./js/ConfusionMatrix.js";
 
-    new ConfusionMatrix("#matrix-plot");
+  <style>
+
+    /* ========================================
+       Dark dashboard color system
+    ======================================== */
+
+    :root {
+      --mx-bg: #0B0D12;
+      --mx-card: #13161F;
+      --mx-border: #232736;
+      --mx-text: #F1F5F9;
+      --mx-muted: #8A94A6;
+      --mx-blue: #3B82F6;
+      --mx-cyan: #06B6D4;
+      --mx-unlit: #1E2330;
+    }
+
+    html {
+      color-scheme: dark;
+      background: var(--mx-bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--mx-text);
+
+      background:
+        radial-gradient(
+          ellipse at 10% 0%,
+          rgba(59, 130, 246, 0.07),
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 90% 40%,
+          rgba(6, 182, 212, 0.04),
+          transparent 35%
+        ),
+        var(--mx-bg);
+    }
+
+    /* ========================================
+       Dark navigation
+    ======================================== */
+
+    .site-header {
+      background: rgba(19, 22, 31, 0.96);
+      border-bottom: 1px solid var(--mx-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-links a,
+    .nav-links button {
+      color: #CBD5E1;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: #60A5FA;
+    }
+
+    .dropdown-menu {
+      background: #171B26;
+      border: 1px solid #303749;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .dropdown-menu a {
+      color: #CBD5E1;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(59, 130, 246, 0.12);
+      color: #93C5FD;
+    }
+
+    .mx-active,
+    .nav-links a[aria-current="page"] {
+      color: #60A5FA !important;
+    }
+
+    /* ========================================
+       Main page layout
+    ======================================== */
+
+    .mx-page {
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px 20px 60px;
+      color: var(--mx-text);
+    }
+
+    .mx-page,
+    .mx-page * {
+      box-sizing: border-box;
+    }
+
+    /* ========================================
+       Introduction / hero section
+    ======================================== */
+
+    .mx-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 36px;
+      border: 1px solid #29364C;
+      border-radius: 22px;
+
+      background:
+        radial-gradient(
+          ellipse at 25% 0%,
+          rgba(59, 130, 246, 0.18),
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          rgba(6, 182, 212, 0.13),
+          transparent 55%
+        ),
+        linear-gradient(
+          120deg,
+          #131827,
+          #111D29,
+          #102329
+        );
+
+      margin-bottom: 22px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+
+      animation: mx-enter 0.6s ease-out both;
+    }
+
+    /* Decorative LED dots */
+
+    .mx-hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 35%;
+      height: 100%;
+
+      background-image:
+        radial-gradient(
+          circle,
+          rgba(96, 165, 250, 0.4) 1.4px,
+          transparent 1.8px
+        );
+
+      background-size: 10px 10px;
+
+      mask-image:
+        linear-gradient(
+          to left,
+          black,
+          transparent
+        );
+
+      -webkit-mask-image:
+        linear-gradient(
+          to left,
+          black,
+          transparent
+        );
+
+      pointer-events: none;
+    }
+
+    .mx-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin: 14px 0;
+      color: #F8FAFC;
+    }
+
+    .mx-hero p {
+      max-width: 780px;
+      line-height: 1.7;
+      color: #B1BED0;
+    }
+
+    .mx-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      color: #60A5FA;
+    }
+
+    .mx-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60A5FA;
+      box-shadow: 0 0 12px #3B82F6;
+    }
+
+    /* ========================================
+       Research summary cards
+    ======================================== */
+
+    .mx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .mx-card,
+    .mx-section {
+      background: var(--mx-card);
+      border: 1px solid var(--mx-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .mx-card {
+      position: relative;
+      overflow: hidden;
+      color: #A8B3C5;
+
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+      animation: mx-enter 0.6s ease-out both;
+    }
+
+    .mx-card:nth-child(1) {
+      --card-accent: #60A5FA;
+      animation-delay: 0.08s;
+    }
+
+    .mx-card:nth-child(2) {
+      --card-accent: #A78BFA;
+      animation-delay: 0.16s;
+    }
+
+    .mx-card:nth-child(3) {
+      --card-accent: #22D3EE;
+      animation-delay: 0.24s;
+    }
+
+    .mx-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent);
+      box-shadow: 0 8px 28px rgba(59, 130, 246, 0.10);
+    }
+
+    .mx-card strong {
+      display: block;
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+      font-size: 38px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+      color: var(--card-accent);
+      margin-bottom: 8px;
+    }
+
+    /* Small decorative dot-grid accent */
+
+    .mx-card::after {
+      content: "";
+      position: absolute;
+      right: 20px;
+      top: 22px;
+      width: 42px;
+      height: 42px;
+
+      background-image:
+        radial-gradient(
+          circle,
+          var(--card-accent) 1.6px,
+          transparent 2px
+        );
+
+      background-size: 9px 9px;
+      opacity: 0.35;
+      pointer-events: none;
+
+      transition:
+        opacity 0.3s ease,
+        filter 0.3s ease;
+    }
+
+    .mx-card:hover::after {
+      opacity: 0.9;
+      filter: drop-shadow(
+        0 0 5px var(--card-accent)
+      );
+    }
+
+    /* ========================================
+       Visualization sections
+    ======================================== */
+
+    .mx-section {
+      margin-bottom: 22px;
+
+      animation: mx-enter 0.65s ease-out both;
+
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .mx-section:hover {
+      border-color: #344055;
+    }
+
+    .mx-section h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      letter-spacing: -0.4px;
+      color: #F1F5F9;
+    }
+
+    .mx-section h3 {
+      color: #E2E8F0;
+    }
+
+    .mx-section p {
+      line-height: 1.7;
+      color: #CBD5E1;
+    }
+
+    /* ========================================
+       Interactive filters
+    ======================================== */
+
+    .mx-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .mx-controls label,
+    .mx-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #A8B3C5;
+    }
+
+    .mx-page select,
+    .mx-page button {
+      font: inherit;
+      border: 1px solid #303749;
+      border-radius: 9px;
+      padding: 11px 12px;
+      background: #191E2A;
+      color: #E2E8F0;
+      max-width: 100%;
+    }
+
+    .mx-page select {
+      width: 100%;
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .mx-page select:hover {
+      background: #202737;
+      border-color: #4776AD;
+    }
+
+    .mx-page select:focus {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .mx-page select option {
+      background: #191E2A;
+      color: #E2E8F0;
+    }
+
+    .mx-page button {
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .mx-page button:hover {
+      background: #222C3D;
+      border-color: #60A5FA;
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.12);
+    }
+
+    .mx-page button:active {
+      transform: translateY(0);
+    }
+
+    .mx-page :focus-visible {
+      outline: 2px solid #60A5FA;
+      outline-offset: 3px;
+    }
+
+    #download-matrix {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93C5FD;
+    }
+
+    #download-matrix:hover {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: #60A5FA;
+    }
+
+    /* ========================================
+       Buttons and visible matrix information
+    ======================================== */
+
+    .mx-actions,
+    .mx-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mx-actions {
+      margin-bottom: 20px;
+    }
+
+    #matrix-visible {
+      font-size: 13px;
+      color: #A8B3C5;
+    }
+
+    /* ========================================
+       Matrix visualization container
+    ======================================== */
+
+    .mx-scroll {
+      overflow-x: auto;
+      padding: 12px 0;
+      border: 1px solid #232D3D;
+      border-radius: 12px;
+      background: #0E121B;
+
+      scrollbar-width: thin;
+      scrollbar-color: #354258 #111722;
+    }
+
+    #matrix-plot {
+      min-width: 780px;
+      width: 100%;
+      background: transparent;
+    }
+
+    /* ========================================
+       Dot-matrix legend
+    ======================================== */
+
+    .mx-legend {
+      justify-content: center;
+      font-size: 13px;
+      margin: 20px 0;
+      color: #A8B3C5;
+    }
+
+    .mx-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mx-swatch {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid #344055;
+    }
+
+    .mx-swatch-positive {
+      background-color: #10263C;
+
+      background-image:
+        radial-gradient(
+          circle,
+          #3B82F6 1.3px,
+          transparent 1.8px
+        );
+
+      background-size: 5px 5px;
+      border-color: #3B82F6;
+
+      box-shadow:
+        0 0 10px rgba(59, 130, 246, 0.25);
+    }
+
+    .mx-swatch-zero {
+      background-color: #10131C;
+
+      background-image:
+        radial-gradient(
+          circle,
+          #374151 1.3px,
+          transparent 1.8px
+        );
+
+      background-size: 5px 5px;
+    }
+
+    /* ========================================
+       Selected cell details
+    ======================================== */
+
+    .mx-detail {
+      position: relative;
+
+      background:
+        linear-gradient(
+          120deg,
+          #101D2C,
+          #131B29
+        );
+
+      border: 1px solid #263B52;
+      border-left: 3px solid #3B82F6;
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 18px;
+
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .mx-detail:hover,
+    .mx-detail:focus-within {
+      border-color: #3B82F6;
+      box-shadow:
+        0 0 20px rgba(59, 130, 246, 0.08);
+    }
+
+    .mx-detail h3 {
+      margin-top: 0;
+      color: #BFDBFE;
+    }
+
+    .mx-picker {
+      margin-top: 12px;
+    }
+
+    #cell-details {
+      min-height: 24px;
+      color: #CBD5E1;
+    }
+
+    /* ========================================
+       Animated LED-style outcome summary
+    ======================================== */
+
+    .mx-bar-row {
+      margin: 20px 0;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .mx-track {
+      height: 15px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 10px;
+
+      background:
+        repeating-linear-gradient(
+          to right,
+          #252B38 0px,
+          #252B38 7px,
+          transparent 7px,
+          transparent 10px
+        );
+    }
+
+    .mx-bar {
+      height: 100%;
+      width: var(--target);
+      border-radius: 3px;
+
+      background:
+        repeating-linear-gradient(
+          to right,
+          transparent 0px,
+          transparent 7px,
+          #13161F 7px,
+          #13161F 10px
+        ),
+        linear-gradient(
+          90deg,
+          #2563EB,
+          #3B82F6,
+          #22D3EE
+        );
+
+      box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.2);
+
+      animation: mx-grow 1s ease-out both;
+    }
+
+    /* ========================================
+       Research notes
+    ======================================== */
+
+    .mx-note,
+    .mx-section p.mx-note {
+      font-size: 14px;
+      color: var(--mx-muted);
+    }
+
+    .mx-note strong {
+      color: #93C5FD;
+    }
+
+    /* ========================================
+       Entrance and summary animations
+    ======================================== */
+
+    @keyframes mx-enter {
+
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    @keyframes mx-grow {
+
+      from {
+        width: 0;
+      }
+
+      to {
+        width: var(--target);
+      }
+
+    }
+
+    /* ========================================
+       Responsive design
+    ======================================== */
+
+    @media (max-width: 700px) {
+
+      .mx-page {
+        padding: 18px 12px 40px;
+      }
+
+      .mx-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mx-grid {
+        gap: 8px;
+      }
+
+      .mx-card {
+        padding: 14px;
+        font-size: 12px;
+      }
+
+      .mx-card strong {
+        font-size: 28px;
+      }
+
+      .mx-card::after {
+        width: 22px;
+        height: 22px;
+        top: 12px;
+        right: 10px;
+        background-size: 6px 6px;
+      }
+
+      .mx-section,
+      .mx-hero {
+        padding: 18px;
+      }
+
+      .mx-section h2 {
+        font-size: 20px;
+      }
+
+      .mx-detail {
+        padding: 16px;
+      }
+
+    }
+
+    @media (max-width: 400px) {
+
+      .mx-card::after {
+        display: none;
+      }
+
+      .mx-controls {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    /* ========================================
+       Accessibility: reduced motion
+    ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .mx-page *,
+      .mx-page *::before,
+      .mx-page *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ========================================
+       Website navigation
+  ========================================= -->
+
+  <header class="site-header">
+
+    <nav class="nav" aria-label="Main">
+
+      <a class="logo"
+         href="index.html"
+         aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
+
+        <svg viewBox="0 0 40 40"
+             aria-hidden="true"
+             focusable="false">
+
+          <circle cx="20" cy="20" r="18"
+                  fill="#fff"
+                  stroke="#7b8794"
+                  stroke-width="2"/>
+
+          <rect x="9" y="10.5"
+                width="22" height="19"
+                rx="7.5"
+                fill="#5d646e"/>
+
+          <ellipse cx="15.5" cy="18"
+                   rx="1.7" ry="2.4"
+                   fill="#fff"/>
+
+          <ellipse cx="24.5" cy="18"
+                   rx="1.7" ry="2.4"
+                   fill="#fff"/>
+
+          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z"
+                fill="#fff"/>
+
+        </svg>
+
+      </a>
+
+      <ul class="nav-links">
+
+        <li>
+          <a href="index.html">Home</a>
+        </li>
+
+        <li class="dropdown">
+
+          <button
+            class="dropdown-toggle mx-active"
+            type="button"
+            aria-expanded="false"
+            aria-controls="visualizations-menu">
+
+            Visualizations
+
+          </button>
+
+          <ul class="dropdown-menu"
+              id="visualizations-menu">
+
+            <li>
+              <a href="wordcloud.html">
+                Word Cloud
+              </a>
+            </li>
+
+            <li>
+              <a href="bubbles.html">
+                Bubble Graph
+              </a>
+            </li>
+
+            <li>
+              <a href="matrix.html"
+                 aria-current="page">
+                Matrix
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="statistics.html">
+            Statistics
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+  </header>
+
+
+  <!-- ========================================
+       Main Matrix page
+  ========================================= -->
+
+  <main class="mx-page">
+
+
+    <!-- Introduction section -->
+
+    <section class="mx-hero">
+
+      <span class="mx-eyebrow">
+        INTERACTIVE RESEARCH VISUALIZATION
+      </span>
+
+      <h1>
+        Positive Impacts of Robotic Pets
+      </h1>
+
+      <p>
+        Explore and compare recorded positive outcomes
+        across study entries summarized by Koh et al. (2021).
+      </p>
+
+    </section>
+
+
+    <!-- ========================================
+         Research summary cards
+    ========================================= -->
+
+    <div class="mx-grid">
+
+      <div class="mx-card">
+
+        <strong id="study-count">9</strong>
+
+        Study entries
+
+      </div>
+
+      <div class="mx-card">
+
+        <strong id="outcome-count">4</strong>
+
+        Outcome categories
+
+      </div>
+
+      <div class="mx-card">
+
+        <strong id="positive-count">17</strong>
+
+        Positive cells
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================
+         Interactive Matrix visualization
+    ========================================= -->
+
+    <section class="mx-section"
+             id="matrix-controls">
+
+      <h2>
+        Explore Research Outcomes
+      </h2>
+
+      <p class="mx-note">
+        Filter the matrix, hover to highlight rows and
+        columns, or select a cell for details.
+      </p>
+
+
+      <!-- Interactive filters -->
+
+      <div class="mx-controls">
+
+        <!-- Study filter -->
+
+        <label>
+
+          Study
+
+          <select id="study">
+
+            <option value="all">
+              All studies
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <!-- Outcome filter -->
+
+        <label>
+
+          Outcome
+
+          <select id="outcome">
+
+            <option value="all">
+              All outcomes
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <!-- Study sorting -->
+
+        <label>
+
+          Sort studies
+
+          <select id="sort">
+
+            <option value="original">
+              Original order
+            </option>
+
+            <option value="positive">
+              Most positive categories
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <!-- Highlight filter -->
+
+        <label>
+
+          Highlight
+
+          <select id="highlight">
+
+            <option value="all">
+              All cells
+            </option>
+
+            <option value="1">
+              Positive only
+            </option>
+
+            <option value="0">
+              Zero-coded only
+            </option>
+
+          </select>
+
+        </label>
+
+      </div>
+
+
+      <!-- Action buttons -->
+
+      <div class="mx-actions">
+
+        <button id="reset-matrix"
+                type="button">
+
+          Reset filters
+
+        </button>
+
+        <button id="download-matrix"
+                type="button">
+
+          Download PNG
+
+        </button>
+
+        <span id="matrix-visible"
+              class="mx-note"
+              aria-live="polite">
+
+        </span>
+
+      </div>
+
+
+      <!-- Matrix chart container -->
+
+      <div class="mx-scroll">
+
+        <div id="matrix-plot"
+             role="img"
+             aria-label="Study outcome matrix; use the cell selector below for keyboard-accessible details">
+
+        </div>
+
+      </div>
+
+
+      <!-- Matrix legend -->
+
+      <div class="mx-legend">
+
+        <span>
+
+          <i class="mx-swatch mx-swatch-positive"
+             aria-hidden="true">
+          </i>
+
+          ✓ Positive impact recorded
+
+        </span>
+
+        <span>
+
+          <i class="mx-swatch mx-swatch-zero"
+             aria-hidden="true">
+          </i>
+
+          – No positive impact marked
+
+        </span>
+
+      </div>
+
+
+      <!-- ========================================
+           Selected cell details
+      ========================================= -->
+
+      <div class="mx-detail">
+
+        <h3>
+          Selected Cell Details
+        </h3>
+
+        <label class="mx-picker">
+
+          Explore a cell
+
+          <select id="cell-picker">
+
+            <option value="">
+              Choose a visible cell
+            </option>
+
+          </select>
+
+        </label>
+
+        <p id="cell-details"
+           aria-live="polite">
+
+          Select a cell to explore its recorded outcome.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================
+         Animated outcome summary
+    ========================================= -->
+
+    <section class="mx-section">
+
+      <h2>
+        Outcome Summary
+      </h2>
+
+      <p class="mx-note">
+
+        Positive entries by category across the full
+        matrix, independent of filters.
+
+      </p>
+
+      <div id="outcome-summary"></div>
+
+    </section>
+
+
+    <!-- ========================================
+         Visualization interpretation
+    ========================================= -->
+
+    <section class="mx-section">
+
+      <h2>
+        How to Read This Visualization
+      </h2>
+
+      <p>
+
+        Each column represents a study entry and each
+        row represents an outcome category. A check
+        mark indicates a positive impact recorded in
+        the original matrix.
+
+        A dash indicates a zero-coded cell, not
+        necessarily a negative outcome or ineffective
+        intervention.
+
+        Counts are descriptive, not effect sizes or
+        measures of study quality.
+
+      </p>
+
+      <p class="mx-note">
+
+        <strong>Source:</strong>
+
+        Koh et al. (2021), as represented in the
+        original project matrix.
+
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- ========================================
+       Matrix initialization
+  ========================================= -->
+
+  <script type="module">
+
+    import { ConfusionMatrix }
+      from "./js/ConfusionMatrix.js";
+
+    try {
+
+      const matrix = new ConfusionMatrix(
+        "#matrix-plot"
+      );
+
+      await matrix.ready;
+
+    } catch (error) {
+
+      document.getElementById(
+        "matrix-visible"
+      ).textContent =
+        "Unable to load matrix: " + error.message;
+
+      console.error(error);
+
+    }
+
   </script>
+
 </body>
+
 </html>
