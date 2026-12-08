@@ -1,63 +1,633 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Word Cloud</title>
+
+  <title>Research Word Cloud | Assistive Robots</title>
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.js" defer></script>
   <script src="js/nav.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.js" defer></script>  
+
+  <style>
+
+    /* Main page layout */
+
+    .wordcloud-page {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      box-sizing: border-box;
+    }
+
+    /* Introduction section */
+
+    .wc-intro {
+      background: linear-gradient(
+        135deg,
+        #eef6fc,
+        #f4efff,
+        #eaf7f5
+      );
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 28px;
+    }
+
+    .wc-eyebrow {
+      color: #6c63ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .wc-intro h1 {
+      color: #1f2933;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .wc-description {
+      color: #52606d;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0;
+    }
+
+    /* Study information tags */
+
+    .wc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .wc-tag {
+      background: rgba(255, 255, 255, 0.85);
+      color: #6059d0;
+      border: 1px solid #e3e0fa;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Visualization card */
+
+    .wc-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(31, 41, 51, 0.05);
+    }
+
+    .wc-card h2 {
+      color: #1f2933;
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .wc-card-description {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+
+    /* Word Cloud container */
+
+    .wc-visualization {
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    #my-wordcloud {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      min-height: 550px;
+    }
+
+    /* Visualization explanation */
+
+    .wc-guide {
+      background: #f7f8fc;
+      border: 1px solid #e8eaf2;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .wc-guide h2 {
+      color: #1f2933;
+      font-size: 23px;
+      margin: 0 0 22px;
+    }
+
+    .wc-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .wc-guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .wc-guide-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #eae8ff;
+      color: #6c63ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wc-guide-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wc-guide-item h3 {
+      color: #1f2933;
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .wc-guide-item p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Research interpretation note */
+
+    .wc-note {
+      border-top: 1px solid #dfe3eb;
+      margin-top: 24px;
+      padding-top: 18px;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Bottom navigation */
+
+    .wc-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .wc-nav-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #6c63ff;
+      background: #ffffff;
+      border: 1px solid #dcd8ff;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .wc-nav-button:hover {
+      background: #f0eeff;
+    }
+
+    /* Active navigation */
+
+    .nav-links .dropdown-toggle.wc-active {
+      color: #6c63ff;
+      border-bottom: 2px solid #6c63ff;
+    }
+
+    .dropdown-menu a[aria-current="page"] {
+      color: #6c63ff;
+      font-weight: 600;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 768px) {
+
+      .wordcloud-page {
+        padding: 20px 16px 40px;
+      }
+
+      .wc-intro {
+        padding: 26px;
+        border-radius: 18px;
+      }
+
+      .wc-card,
+      .wc-guide {
+        padding: 20px;
+      }
+
+      .wc-guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wc-bottom-nav {
+        justify-content: center;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
+
+  <!-- Website navigation -->
+
   <header class="site-header">
+
     <nav class="nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="20" cy="20" r="18" fill="#fff" stroke="#7b8794" stroke-width="2"/>
-          <rect x="9" y="10.5" width="22" height="19" rx="7.5" fill="#5d646e"/>
-          <ellipse cx="15.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <ellipse cx="24.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z" fill="#fff"/>
+
+      <a class="logo"
+         href="index.html"
+         aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
+
+        <svg viewBox="0 0 40 40"
+             aria-hidden="true"
+             focusable="false">
+
+          <circle cx="20" cy="20" r="18"
+                  fill="#fff"
+                  stroke="#7b8794"
+                  stroke-width="2"/>
+
+          <rect x="9" y="10.5"
+                width="22" height="19"
+                rx="7.5"
+                fill="#5d646e"/>
+
+          <ellipse cx="15.5" cy="18"
+                   rx="1.7" ry="2.4"
+                   fill="#fff"/>
+
+          <ellipse cx="24.5" cy="18"
+                   rx="1.7" ry="2.4"
+                   fill="#fff"/>
+
+          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z"
+                fill="#fff"/>
+
         </svg>
+
       </a>
+
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li class="dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="visualizations-menu">Visualizations</button>
-          <ul class="dropdown-menu" id="visualizations-menu">
-            <li><a href="wordcloud.html">Word Cloud</a></li>
-            <li><a href="bubbles.html">Bubble Graph</a></li>
-            <li><a href="matrix.html">Matrix</a></li>
-          </ul>
+
+        <li>
+          <a href="index.html">Home</a>
         </li>
-        <li><a href="statistics.html">Statistics</a></li>
+
+        <li class="dropdown">
+
+          <button
+            class="dropdown-toggle wc-active"
+            type="button"
+            aria-expanded="false"
+            aria-controls="visualizations-menu">
+            Visualizations
+          </button>
+
+          <ul class="dropdown-menu"
+              id="visualizations-menu">
+
+            <li>
+              <a href="wordcloud.html"
+                 aria-current="page">
+                Word Cloud
+              </a>
+            </li>
+
+            <li>
+              <a href="bubbles.html">
+                Bubble Graph
+              </a>
+            </li>
+
+            <li>
+              <a href="matrix.html">
+                Matrix
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="statistics.html">Statistics</a>
+        </li>
+
       </ul>
+
     </nav>
-  </header>  
-    <main>
-    <h1>5-Study Wordcloud</h1>
-    </h1>
-    <div id="my-wordcloud"></div>
+
+  </header>
+
+
+  <!-- Main Word Cloud page -->
+
+  <main class="wordcloud-page">
+
+    <!-- Introduction -->
+
+    <section class="wc-intro">
+
+      <p class="wc-eyebrow">
+        Interactive Visualization
+      </p>
+
+      <h1>Research Word Cloud</h1>
+
+      <p class="wc-description">
+        Explore frequently occurring terms across five
+        research studies on assistive robots for people
+        living with dementia. Discover common research
+        themes, compare study-specific terminology, and
+        explore how researchers discuss robotic assistance
+        in dementia care.
+      </p>
+
+      <div class="wc-tags">
+
+        <span class="wc-tag">
+          5 Research Studies
+        </span>
+
+        <span class="wc-tag">
+          2015–2024
+        </span>
+
+        <span class="wc-tag">
+          Interactive Exploration
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- Word Cloud visualization -->
+
+    <section class="wc-card">
+
+      <h2>Explore Research Terms</h2>
+
+      <p class="wc-card-description">
+        Search for specific words, hover over terms to view
+        their frequencies, or click the colored legend to
+        highlight different study categories.
+      </p>
+
+      <div class="wc-visualization">
+
+        <div id="my-wordcloud"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- How to interpret the visualization -->
+
+    <section class="wc-guide">
+
+      <h2>How to Read This Visualization</h2>
+
+      <div class="wc-guide-grid">
+
+        <!-- Word size -->
+
+        <div class="wc-guide-item">
+
+          <div class="wc-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5h18"/>
+              <path d="M12 5v14"/>
+              <path d="M8 19h8"/>
+            </svg>
+          </div>
+
+          <div>
+            <h3>Word Size</h3>
+
+            <p>
+              Larger words appear more frequently across
+              the research texts, while smaller words
+              appear less frequently.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Word color -->
+
+        <div class="wc-guide-item">
+
+          <div class="wc-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="8" cy="9" r="1"/>
+              <circle cx="15" cy="7" r="1"/>
+              <circle cx="16" cy="14" r="1"/>
+              <circle cx="8" cy="16" r="1"/>
+            </svg>
+          </div>
+
+          <div>
+            <h3>Word Color</h3>
+
+            <p>
+              Each color identifies words unique to a
+              particular study. Shared terms appear in
+              two or more studies.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Hover interaction -->
+
+        <div class="wc-guide-item">
+
+          <div class="wc-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 3l7 18 3-7 7-3z"/>
+            </svg>
+          </div>
+
+          <div>
+            <h3>Hover for Details</h3>
+
+            <p>
+              Move your cursor over a word to view its
+              frequency in each research study and its
+              total number of occurrences.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Search and filtering -->
+
+        <div class="wc-guide-item">
+
+          <div class="wc-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6"/>
+              <path d="M14.5 14.5L21 21"/>
+            </svg>
+          </div>
+
+          <div>
+            <h3>Search and Filter</h3>
+
+            <p>
+              Use the search box to highlight specific
+              terms. Click the legend to show or dim
+              individual study categories.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Research interpretation note -->
+
+      <div class="wc-note">
+
+        <strong>Research Note:</strong>
+
+        Word size represents raw word frequency in the
+        analyzed research texts. Frequently occurring
+        terms do not necessarily indicate positive clinical
+        outcomes or greater treatment effectiveness.
+        Differences in text length may also influence
+        word frequencies.
+
+      </div>
+
+    </section>
+
+
+    <!-- Navigation to other pages -->
+
+    <div class="wc-bottom-nav">
+
+      <a href="index.html" class="wc-nav-button">
+        &larr; Back to Home
+      </a>
+
+      <a href="bubbles.html" class="wc-nav-button">
+        Explore Bubble Graph &rarr;
+      </a>
+
+    </div>
+
   </main>
 
-  <script type="module">
-    import { WordCloud } from "./js/WordCloud.js";
 
-    new WordCloud("#my-wordcloud", {
-      file1: "/studies/study2015.txt",
-      file2: "/studies/study2018.txt",
-      file3: "/studies/study2021.txt",
-      file4: "/studies/study2022.txt",
-      file5: "/studies/study2024.txt",
-      label1: "2015 Study",
-      label2: "2018 Study",
-      label3: "2021 Study",
-      label4: "2022 Study",
-      label5: "2024 Study",
-      width: 900,
-      height: 550
+  <!-- Updated Word Cloud initialization -->
+
+  <script type="module">
+
+    // Request the updated five-study JavaScript version.
+    import { WordCloud } from "./js/WordCloud.js?v=5";
+
+    window.addEventListener("DOMContentLoaded", () => {
+
+      const container =
+        document.getElementById("my-wordcloud");
+
+      const cloudWidth = Math.max(
+        300,
+        Math.min(900, container.clientWidth)
+      );
+
+      new WordCloud("#my-wordcloud", {
+
+        // All five research study files
+
+        file1: "./studies/study2015.txt",
+        file2: "./studies/study2018.txt",
+        file3: "./studies/study2021.txt",
+        file4: "./studies/study2022.txt",
+        file5: "./studies/study2024.txt",
+
+        // Study legend labels
+
+        label1: "2015 Study",
+        label2: "2018 Study",
+        label3: "2021 Study",
+        label4: "2022 Study",
+        label5: "2024 Study",
+
+        labelBoth: "Shared Terms",
+
+        // Individual study colors
+
+        colors: [
+          "#1f77b4", // 2015 - Blue
+          "#ff7f0e", // 2018 - Orange
+          "#2ca02c", // 2021 - Green
+          "#d62728", // 2022 - Red
+          "#9467bd"  // 2024 - Purple
+        ],
+
+        // Visualization dimensions
+
+        width: cloudWidth,
+        height: 550,
+
+        maxWords: 150
+
+      });
+
     });
+
   </script>
+
 </body>
 </html>
