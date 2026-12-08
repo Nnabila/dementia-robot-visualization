@@ -3,7 +3,7 @@ const sources = [
   {
     id: "source-1",
     short: "Source 1",
-    label: "Yu et al. 2022",
+    label: "Yu and colleagues (2022)",
     color: "#d62728",
     participants: 1148,
     dementia: 1064,
@@ -11,7 +11,7 @@ const sources = [
   {
     id: "source-2",
     short: "Source 2",
-    label: "Koh et al. 2021",
+    label: "Koh and colleagues (2021)",
     color: "#2ca02c",
     participants: 290,
     dementia: 21,
@@ -19,7 +19,7 @@ const sources = [
   {
     id: "source-3",
     short: "Source 3",
-    label: "Rigaud et al. 2024",
+    label: "Rigaud and colleagues (2024)",
     color: "#9467bd",
     participants: 20,
     dementia: 0,
@@ -27,7 +27,7 @@ const sources = [
   {
     id: "source-4",
     short: "Source 4",
-    label: "Jones et al. 2018",
+    label: "Jones and colleagues (2018)",
     color: "#ff7f0e",
     participants: 123,
     dementia: 123,
@@ -35,7 +35,7 @@ const sources = [
   {
     id: "source-5",
     short: "Source 5",
-    label: "Gustafsson et al. 2015",
+    label: "Gustafsson and colleagues (2015)",
     color: "#1f77b4",
     participants: 18,
     dementia: 4,
@@ -43,10 +43,10 @@ const sources = [
 ];
 
 const matrixRows = [
-  { name: "Mood & Affect", count: 7 },
-  { name: "Communication & Social", count: 6 },
+  { name: "Mood and feelings", count: 7 },
+  { name: "Talking with others", count: 6 },
   { name: "Companionship", count: 3 },
-  { name: "Well-being", count: 2 },
+  { name: "Overall well-being", count: 1 },
 ];
 
 drawJumpNav();
@@ -81,7 +81,7 @@ function drawParticipantChart() {
     .append("svg")
     .attr("viewBox", [0, 0, width, height])
     .attr("role", "img")
-    .attr("aria-label", "Bar chart comparing total participants and dementia participants across the five sources");
+    .attr("aria-label", "Bar chart of how many people each of the five papers counted, with a second bar for people with dementia");
 
   const g = svg.append("g")
     .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -154,10 +154,10 @@ function drawParticipantChart() {
     .attr("transform", `translate(${margin.left},${height - 28})`);
 
   [
-    { label: "Total participants", color: "#64748b" },
-    { label: "Participants with dementia", color: "#334155" },
+    { label: "Lighter bar: everyone in the study", color: "#94a3b8" },
+    { label: "Darker bar: people with dementia", color: "#334155" },
   ].forEach((item, i) => {
-    const row = legend.append("g").attr("transform", `translate(${i * 210},0)`);
+    const row = legend.append("g").attr("transform", `translate(${i * 280},0)`);
     row.append("rect").attr("width", 12).attr("height", 12).attr("rx", 3).attr("fill", item.color);
     row.append("text").attr("x", 18).attr("y", 10).text(item.label).attr("fill", "#52606d").style("font-size", "12px");
   });
@@ -170,7 +170,7 @@ function drawMatrixBars() {
 
   const width = Math.max(280, host.clientWidth);
   const height = 220;
-  const margin = { top: 10, right: 36, bottom: 10, left: 150 };
+  const margin = { top: 10, right: 36, bottom: 10, left: 168 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -178,7 +178,7 @@ function drawMatrixBars() {
     .append("svg")
     .attr("viewBox", [0, 0, width, height])
     .attr("role", "img")
-    .attr("aria-label", "Horizontal bars showing how often each outcome category was marked positive in Koh Table 2");
+    .attr("aria-label", "Horizontal bars showing how many of nine studies reported a benefit for mood, talking with others, companionship, and overall well-being");
 
   const g = svg.append("g")
     .attr("transform", `translate(${margin.left},${margin.top})`);
