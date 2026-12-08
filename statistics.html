@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Source Statistics | Assistive Robots</title>
+  <meta name="description" content="Statistics and research notes from the five sources behind the dementia robot visualizations.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/statistics.js" defer></script>
+  <style>
+    .stats-page {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .stats-intro {
+      background: linear-gradient(135deg, #eef6fc, #f4efff, #eaf7f5);
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 24px;
+    }
+
+    .stats-eyebrow {
+      color: #3f9e8f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .stats-intro h1 {
+      color: #1f2933;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .stats-description {
+      color: #52606d;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 860px;
+      margin: 0 0 22px;
+    }
+
+    .stats-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-tag {
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f766e;
+      border: 1px solid #cde8e3;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stats-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stats-pipe-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(31, 41, 51, 0.05);
+    }
+
+    .stats-pipe-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .stats-pipe-card p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .stats-pipe-card a {
+      color: #0f766e;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .stats-pipe-card a:hover {
+      text-decoration: underline;
+    }
+
+    .stats-jump {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 10px 0;
+      background: linear-gradient(#fff 70%, rgba(255, 255, 255, 0));
+    }
+
+    .stats-jump-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      background: #fff;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(31, 41, 51, 0.04);
+      border-left: 4px solid var(--jump-color, #3f9e8f);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .stats-jump-link span {
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stats-jump-link strong {
+      color: #1f2933;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .stats-jump-link:hover,
+    .stats-jump-link.is-active {
+      transform: translateY(-2px);
+      border-color: var(--jump-color, #3f9e8f);
+      box-shadow: 0 10px 22px rgba(31, 41, 51, 0.08);
+    }
+
+    .stats-panel {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(31, 41, 51, 0.05);
+    }
+
+    .stats-panel h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: #1f2933;
+    }
+
+    .stats-panel h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      color: #1f2933;
+    }
+
+    .stats-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stats-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .stats-cite {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+
+    .stats-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 8px;
+    }
+
+    .stats-metric {
+      background: #f7faf9;
+      border: 1px solid #dcebe8;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stats-metric strong {
+      display: block;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.1;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .stats-metric span {
+      color: #52606d;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .stats-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      margin-top: 8px;
+    }
+
+    .stats-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #52606d;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .stats-list li + li {
+      margin-top: 8px;
+    }
+
+    .stats-note {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .stats-chart-card {
+      background: #f8fafc;
+      border: 1px solid #e8eaf2;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stats-chart-card h3 {
+      margin-top: 0;
+    }
+
+    .stats-chart-card p {
+      margin: 0 0 12px;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .stats-axis line,
+    .stats-axis path {
+      stroke: #e2e8f0;
+    }
+
+    .stats-axis text {
+      fill: #64748b;
+    }
+
+    .stats-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+
+    .stats-table th,
+    .stats-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef2f6;
+      text-align: center;
+    }
+
+    .stats-table th:first-child,
+    .stats-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #fff;
+    }
+
+    .stats-table thead th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .stats-yes {
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    .stats-no {
+      color: #94a3b8;
+    }
+
+    .nav-links a[aria-current="page"] {
+      color: #0f766e;
+      border-bottom-color: #0f766e;
+    }
+
+    #stats-tooltip {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      background: #1f2933;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      transition: opacity 0.15s ease;
+      max-width: 240px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-pipeline,
+      .stats-split,
+      .stats-jump {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats-metric-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-page {
+        padding: 20px 16px 40px;
+      }
+
+      .stats-intro,
+      .stats-panel {
+        padding: 22px;
+      }
+
+      .stats-pipeline,
+      .stats-split,
+      .stats-jump,
+      .stats-metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-jump {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="18" fill="#fff" stroke="#7b8794" stroke-width="2"/>
+          <rect x="9" y="10.5" width="22" height="19" rx="7.5" fill="#5d646e"/>
+          <ellipse cx="15.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
+          <ellipse cx="24.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
+          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z" fill="#fff"/>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="visualizations-menu">Visualizations</button>
+          <ul class="dropdown-menu" id="visualizations-menu">
+            <li><a href="wordcloud.html">Word Cloud</a></li>
+            <li><a href="bubbles.html">Bubble Graph</a></li>
+            <li><a href="matrix.html">Matrix</a></li>
+          </ul>
+        </li>
+        <li><a href="statistics.html" aria-current="page">Statistics</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="stats-page">
+    <section class="stats-intro">
+      <p class="stats-eyebrow">Research Sources</p>
+      <h1>Statistics Behind the Visualizations</h1>
+      <p class="stats-description">
+        This page walks through the five research sources that power the site.
+        Each source studied assistive robots differently: some pooled dozens of trials,
+        some interviewed care staff, and others tested a single robot with residents.
+        The numbers and methods below explain what the word cloud, bubble graph, and matrix are showing.
+      </p>
+      <div class="stats-tags">
+        <span class="stats-tag">5 Sources</span>
+        <span class="stats-tag">2015–2024</span>
+        <span class="stats-tag">Reviews, Trials &amp; Interviews</span>
+      </div>
+    </section>
+
+    <section class="stats-pipeline" aria-label="How the sources feed each visualization">
+      <article class="stats-pipe-card">
+        <h2><a href="wordcloud.html">Word Cloud</a></h2>
+        <p>Study texts were cleaned with <code>studies/processer.py</code>, then counted into term frequencies across all five sources.</p>
+      </article>
+      <article class="stats-pipe-card">
+        <h2><a href="bubbles.html">Bubble Graph</a></h2>
+        <p>Each bubble compares total participants with how many had dementia, using counts drawn from these five sources.</p>
+      </article>
+      <article class="stats-pipe-card">
+        <h2><a href="matrix.html">Matrix</a></h2>
+        <p>The outcome grid is built from Table 2 in Source 2 (Koh et al.), marking where low-cost robotic pets showed positive effects.</p>
+      </article>
+    </section>
+
+    <nav class="stats-jump" id="source-jump" aria-label="Jump to a source"></nav>
+
+    <section class="stats-panel">
+      <p class="stats-kicker">Overview Chart</p>
+      <h2>Participants Across the Five Sources</h2>
+      <p class="stats-cite">
+        These bars use the same participant figures plotted in the bubble graph:
+        Yu 1,148 / 1,064; Koh 290 / 21; Rigaud 20 / 0; Jones 123 / 123; Gustafsson 18 / 4.
+      </p>
+      <div class="stats-chart-card">
+        <div id="participant-chart"></div>
+      </div>
+      <p class="stats-note">
+        Hover a bar for exact counts. Darker bars are participants with dementia.
+        Source 3 interviewed professionals only, so its dementia count is zero by design.
+      </p>
+    </section>
+
+    <section class="stats-panel" id="source-1">
+      <p class="stats-kicker">Source 1 · 2022</p>
+      <h2>Yu et al.: Can Social Robots Improve Clinical Outcomes?</h2>
+      <p class="stats-cite">
+        Clare Yu, Andrew Sommerlad, Lena Sakure, Gill Livingston.
+        “Socially assistive robots for people with dementia: Systematic review and meta-analysis…”
+        <em>Ageing Research Reviews</em>, 78, 101633.
+      </p>
+
+      <div class="stats-metric-grid">
+        <div class="stats-metric"><strong>66</strong><span>studies included after screening 1,211 records</span></div>
+        <div class="stats-metric"><strong>1,750</strong><span>people with dementia across included studies</span></div>
+        <div class="stats-metric"><strong>4</strong><span>robot categories: companion, telepresence, homecare, multifunctional</span></div>
+        <div class="stats-metric"><strong>0</strong><span>clear meta-analytic benefit for PARO on cognition, NPS, or quality of life</span></div>
+      </div>
+
+      <div class="stats-split">
+        <div>
+          <h3>How the Research Was Done</h3>
+          <ul class="stats-list">
+            <li>PRISMA systematic review registered on PROSPERO, searching MEDLINE, EMBASE, PsycINFO, CINAHL, IEEE Xplore, and Engineering Village through February 2022.</li>
+            <li>Two reviewers screened studies and assessed quality. Narrative synthesis came first; random-effects meta-analysis focused on PARO versus usual care or active controls.</li>
+            <li>Outcomes were limited to validated measures of cognition, neuropsychiatric symptoms, and quality of life, both short-term and longer-term.</li>
+          </ul>
+
+          <h3>What Stood Out</h3>
+          <ul class="stats-list">
+            <li>Companion robots dominated the literature (44 of 66 studies). PARO was the most studied robot and was generally feasible and acceptable in care homes.</li>
+            <li>Agitation short-term versus usual care: 4 trials, 153 people, SMD −0.25 (−0.57 to 0.06). Cognition: SMD 0.03 (−0.32 to 0.38). Depression: SMD 0.08 (−0.52 to 0.69).</li>
+            <li>Humanoid, telepresence, and multifunctional robots were often acceptable, but speech recognition, usability, and cost repeatedly got in the way.</li>
+            <li>Bottom line: feasibility is stronger than evidence of clinical benefit.</li>
+          </ul>
+        </div>
+        <div class="stats-chart-card">
+          <h3>How Findings Are Shown</h3>
+          <p>Yu et al. present PRISMA flows, category tables, forest plots, and quality grading. That makes this source ideal for the word cloud’s research language and for a large bubble on the participant chart.</p>
+          <ul class="stats-list">
+            <li>Also counted: 178 family caregivers and 232 staff/experts.</li>
+            <li>Most evidence came from high-income countries and care-home settings.</li>
+            <li>Only five moderate-quality RCTs supported the strongest effectiveness claims.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="stats-note">
+        <strong>Project link:</strong> Source 1 supplies dense review text for the word cloud and the largest participant bubble on the bubble graph.
+      </p>
+    </section>
+
+    <section class="stats-panel" id="source-2">
+      <p class="stats-kicker">Source 2 · 2021 · Matrix Source</p>
+      <h2>Koh et al.: Low-Cost Robotic Pets and Everyday Impact</h2>
+      <p class="stats-cite">
+        Wei Qi Koh, Faith Xin Hui Ang, Dympna Casey.
+        “Impacts of Low-cost Robotic Pets for Older Adults and People With Dementia: Scoping Review.”
+        <em>JMIR Rehabilitation and Assistive Technologies</em>, 8(1):e25340.
+      </p>
+
+      <div class="stats-metric-grid">
+        <div class="stats-metric"><strong>9</strong><span>Joy for All studies included in the scoping review</span></div>
+        <div class="stats-metric"><strong>296</strong><span>participants across studies with known sample sizes</span></div>
+        <div class="stats-metric"><strong>$110–$130</strong><span>approximate unit cost of a Joy for All pet</span></div>
+        <div class="stats-metric"><strong>17</strong><span>positive cells coded from Table 2 into the matrix</span></div>
+      </div>
+
+      <div class="stats-split">
+        <div>
+          <h3>How the Research Was Done</h3>
+          <ul class="stats-list">
+            <li>Arksey and O’Malley scoping review with PRISMA-ScR reporting. Searches focused on low-cost, familiar, realistically designed pets after 2016.</li>
+            <li>Only Joy for All robotic cats and dogs met all three design criteria and were retained.</li>
+            <li>Findings were synthesized narratively and mapped into Table 2: study entries by psychosocial outcome domains.</li>
+          </ul>
+
+          <h3>What Stood Out</h3>
+          <ul class="stats-list">
+            <li>Positive signals clustered around mood/affect and social communication. Companionship and broader well-being appeared less often.</li>
+            <li>Tkatch et al. (n=216) reported significant loneliness reductions and gains in mental well-being, resilience, and purpose.</li>
+            <li>Marsilio et al. found lower agitation and improved oxygen saturation, but no significant heart-rate or medication changes.</li>
+            <li>Practical upside: affordability supported individual ownership and infection-control flexibility compared with shared $6,000 robots like PARO.</li>
+          </ul>
+        </div>
+        <div class="stats-chart-card">
+          <h3>Table 2 Outcome Hits</h3>
+          <p>Count of the 9 study entries marked positive in each domain. This is the same structure used by the matrix page.</p>
+          <div id="matrix-bars"></div>
+        </div>
+      </div>
+
+      <h3>Table 2 Snapshot</h3>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Study entry</th>
+              <th>Mood &amp; Affect</th>
+              <th>Communication &amp; Social</th>
+              <th>Companionship</th>
+              <th>Well-being</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bradwell et al.</td><td class="stats-yes">✓</td><td class="stats-no">—</td><td class="stats-no">—</td><td class="stats-no">—</td></tr>
+            <tr><td>Brecher</td><td class="stats-yes">✓</td><td class="stats-no">—</td><td class="stats-no">—</td><td class="stats-no">—</td></tr>
+            <tr><td>Hudson et al.</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-no">—</td></tr>
+            <tr><td>Marsilio et al.</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-no">—</td><td class="stats-no">—</td></tr>
+            <tr><td>McBride et al.</td><td class="stats-yes">✓</td><td class="stats-no">—</td><td class="stats-no">—</td><td class="stats-yes">✓</td></tr>
+            <tr><td>Picking and Pike</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-no">—</td><td class="stats-no">—</td></tr>
+            <tr><td>Pike et al. 1</td><td class="stats-no">—</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-no">—</td></tr>
+            <tr><td>Pike et al. 2</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-yes">✓</td><td class="stats-no">—</td></tr>
+            <tr><td>Tkatch et al.</td><td class="stats-no">—</td><td class="stats-no">—</td><td class="stats-no">—</td><td class="stats-yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="stats-note">
+        <strong>Project link:</strong> Source 2 is the direct data source for the matrix visualization. A dash means “not marked positive,” not proof of harm.
+      </p>
+    </section>
+
+    <section class="stats-panel" id="source-3">
+      <p class="stats-kicker">Source 3 · 2024</p>
+      <h2>Rigaud et al.: What Care Professionals Want From Robots</h2>
+      <p class="stats-cite">
+        Anne-Sophie Rigaud, Sébastien Dacunha, Clara Harzo, Hermine Lenoir, Imad Sfeir, Matthieu Piccoli, Maribel Pino.
+        “Implementation of socially assistive robots in geriatric care institutions…”
+        <em>Journal of Rehabilitation and Assistive Technologies Engineering</em>, 11:1–19.
+      </p>
+
+      <div class="stats-metric-grid">
+        <div class="stats-metric"><strong>20</strong><span>healthcare professionals interviewed in France</span></div>
+        <div class="stats-metric"><strong>0</strong><span>dementia patient participants in this study</span></div>
+        <div class="stats-metric"><strong>95%</strong><span>already acquainted with socially assistive robots</span></div>
+        <div class="stats-metric"><strong>κ 0.80</strong><span>inter-rater agreement for coded themes</span></div>
+      </div>
+
+      <div class="stats-split">
+        <div>
+          <h3>How the Research Was Done</h3>
+          <ul class="stats-list">
+            <li>Qualitative semi-structured interviews inside the ROBOTONOMIE project, analyzed with the EUnetHTA Core Model v3.0.</li>
+            <li>Participants averaged 37.8 years old, with geriatrics experience from 6 months to 30 years across nursing homes in Dijon and the Paris region.</li>
+            <li>Discussions covered use cases, acceptance, design attributes, ethics, cost, and deployment prerequisites, often using robot video examples.</li>
+          </ul>
+
+          <h3>What Stood Out</h3>
+          <ul class="stats-list">
+            <li>Professionals were generally favorable, especially for non-intimate tasks: meal logistics, information, recreation, telepresence, and stimulation.</li>
+            <li>Ease of use and training were non-negotiable. Without them, robots would add work instead of removing it.</li>
+            <li>Major barriers included Wi-Fi reliability, maintenance, cost, privacy, and fears of dehumanization or job replacement.</li>
+            <li>Intimate care remained off-limits. Robots were framed as supplements to human care, not replacements.</li>
+          </ul>
+        </div>
+        <div class="stats-chart-card">
+          <h3>Why This Source Looks Different</h3>
+          <p>Unlike the trial papers, Source 3 measures attitudes and implementation conditions rather than resident outcomes. That is why its bubble sits near the origin on dementia count.</p>
+          <ul class="stats-list">
+            <li>Urban staff recognized advanced robots more often than rural staff.</li>
+            <li>Only 6 of 19 robot-aware professionals had used a socially assistive robot in person.</li>
+            <li>Findings are presented as HTA-domain themes and design specifications, not effect sizes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="stats-note">
+        <strong>Project link:</strong> Source 3 broadens the word cloud with implementation language and anchors the bubble graph’s “professionals, not patients” outlier.
+      </p>
+    </section>
+
+    <section class="stats-panel" id="source-4">
+      <p class="stats-kicker">Source 4 · 2018</p>
+      <h2>Jones et al.: Who Responds Best to PARO?</h2>
+      <p class="stats-cite">
+        Cindy Jones, Wendy Moyle, Jenny Murfield, Brian Draper, David Shum, Elizabeth Beattie, Lukman Thalib.
+        “Does cognitive impairment and agitation in dementia influence intervention effectiveness?”
+        <em>Journal of the American Medical Directors Association</em>, 19(7), 623–626.
+      </p>
+
+      <div class="stats-metric-grid">
+        <div class="stats-metric"><strong>138</strong><span>residents in the PARO intervention arm</span></div>
+        <div class="stats-metric"><strong>123</strong><span>residents in the regression sample used here</span></div>
+        <div class="stats-metric"><strong>10 wks</strong><span>of 15-minute individual sessions, 3 afternoons per week</span></div>
+        <div class="stats-metric"><strong>R² .82</strong><span>baseline agitation predicting week-10 agitation</span></div>
+      </div>
+
+      <div class="stats-split">
+        <div>
+          <h3>How the Research Was Done</h3>
+          <ul class="stats-list">
+            <li>Secondary analysis of the PARO arm from a cluster-randomized controlled trial in nine long-term care facilities near Brisbane.</li>
+            <li>Every participant had dementia and was aged 60 or older. Sessions were individual and non-facilitated.</li>
+            <li>Outcomes came from video coding (engagement, mood, observed agitation) plus staff-rated CMAI-SF scores. Predictors were baseline cognition (RUDAS) and agitation.</li>
+          </ul>
+
+          <h3>What Stood Out</h3>
+          <ul class="stats-list">
+            <li>People with severe agitation at baseline still had high agitation after 10 weeks (R² = .82). PARO was a poor fit for that group.</li>
+            <li>Lower baseline agitation predicted more positive behavioural engagement (R² = .054) and fewer observed agitation instances (R² = .033).</li>
+            <li>Greater visual engagement and pleasure were more likely when agitation was lower and cognition was relatively higher.</li>
+            <li>Clinical takeaway: restrict PARO to low-to-moderate agitation rather than treating it as a one-size-fits-all tool.</li>
+          </ul>
+        </div>
+        <div class="stats-chart-card">
+          <h3>How Findings Are Shown</h3>
+          <p>Jones et al. lean on regression tables and R² values instead of a simple before/after chart. That makes the paper especially useful for asking “for whom does the robot work?”</p>
+          <ul class="stats-list">
+            <li>Baseline profile: 73% women, mean age 84, mean RUDAS 6.5, mean CMAI-SF 29.0.</li>
+            <li>Beneficial models explained only about 3–8% of variance, so effects were selective rather than sweeping.</li>
+            <li>The bubble graph uses the 123-person analysis sample, all counted as dementia participants.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="stats-note">
+        <strong>Project link:</strong> Source 4 is a pure dementia sample for the bubble graph and contributes trial-focused language to the word cloud.
+      </p>
+    </section>
+
+    <section class="stats-panel" id="source-5">
+      <p class="stats-kicker">Source 5 · 2015</p>
+      <h2>Gustafsson et al.: A Robotic Cat Pilot in Everyday Care</h2>
+      <p class="stats-cite">
+        Christine Gustafsson, Camilla Svanberg, Maria Müllersdorf.
+        “Using a Robotic Cat in Dementia Care: A Pilot Study.”
+        <em>Journal of Gerontological Nursing</em>, 41(10), 46–56.
+      </p>
+
+      <div class="stats-metric-grid">
+        <div class="stats-metric"><strong>4</strong><span>residents with severe dementia in the single-case stage</span></div>
+        <div class="stats-metric"><strong>14</strong><span>relatives and caregivers interviewed</span></div>
+        <div class="stats-metric"><strong>18</strong><span>total human participants in the pilot</span></div>
+        <div class="stats-metric"><strong>7 wks</strong><span>JustoCat intervention after a 3-week baseline</span></div>
+      </div>
+
+      <div class="stats-split">
+        <div>
+          <h3>How the Research Was Done</h3>
+          <ul class="stats-list">
+            <li>Mixed-methods pilot: quantitative A-B-A single-case design for four residents, plus qualitative interviews with 3 relatives and 11 professional caregivers.</li>
+            <li>The robot was JustoCat, framed as a reminiscence companion with washable fur for hygiene.</li>
+            <li>Quantitative outcomes used CMAI and QUALID across baseline, intervention, and follow-up. Interviews asked about interaction, communication, and usability.</li>
+          </ul>
+
+          <h3>What Stood Out</h3>
+          <ul class="stats-list">
+            <li>Caregivers described more interaction, stimulation, relaxation, and comfort. The cat was considered easy to use.</li>
+            <li>Quantitative patterns were mixed: some residents improved on agitation or quality-of-life scores, while one showed higher agitation during the intervention phase.</li>
+            <li>Communication themes included new conversation topics and, in one report, regained speech according to caregivers.</li>
+            <li>Risks included over-attachment and distress when a resident felt responsible for the cat.</li>
+          </ul>
+        </div>
+        <div class="stats-chart-card">
+          <h3>How Findings Are Shown</h3>
+          <p>Gustafsson et al. combine single-case trajectory figures with interview themes. The page’s bubble uses 18 total participants and 4 dementia participants to preserve that split.</p>
+          <ul class="stats-list">
+            <li>Residents were aged 82–90 and living in a Swedish dementia care home.</li>
+            <li>One resident was replaced after strong aversion to the robotic cat.</li>
+            <li>The authors treat the study as method development, not proof of efficacy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="stats-note">
+        <strong>Project link:</strong> Source 5 is the earliest paper in the set and gives the bubble graph its smallest dementia-resident sample.
+      </p>
+    </section>
+
+  </main>
+
+  <div id="stats-tooltip" role="presentation"></div>
+</body>
+</html>
