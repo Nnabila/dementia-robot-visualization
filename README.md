@@ -75,4 +75,4 @@ Then open the URL the server prints, starting at `index.html`. Charts load D3, D
 
 ## Presentation
 
-[Google Slides](https://docs.google.com/presentation/d/1RzyCXOGXlcpTS0DHco0CWBLzkl44Xy6rwRMbqASdzaw/edit?usp=sharing)
+[Google Slides](https://docs.google.com/presentation/d/1Fh3LFaA70jROyX5dAuWUdAJ7rJQzTjT1cdHwZo0bBgQ/edit?usp=sharing)
