@@ -1,53 +1,2235 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Bubble Graph</title>
-    <style type="text/css">  	
-      html, body, #container {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-      }
-    </style>
+
+<head>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Assistive Robot Studies | Bubble Graph</title>
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="js/nav.js" defer></script>
-      <script src="https://cdn.anychart.com/releases/8.11.1/js/anychart-base.min.js"></script>
-    <script src="https://cdn.anychart.com/releases/8.11.1/js/anychart-data-adapter.min.js"></script>
+
+  <style>
+
+    /* =========================================
+       1. Dashboard color palette
+    ========================================= */
+
+    body.bg-dashboard {
+
+      --bg-background: #0b0d12;
+      --bg-card: #13161f;
+      --bg-panel: #0f131d;
+      --bg-border: #272e3d;
+      --bg-text: #f1f5f9;
+      --bg-muted: #a0aec0;
+      --bg-blue: #60a5fa;
+      --bg-cyan: #22d3ee;
+      --bg-purple: #a78bfa;
+
+      margin: 0;
+      min-height: 100vh;
+
+      background:
+        radial-gradient(
+          ellipse at 0% 10%,
+          rgba(37, 99, 235, 0.07),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 100% 40%,
+          rgba(6, 182, 212, 0.045),
+          transparent 35%
+        ),
+        var(--bg-background);
+
+      color: var(--bg-text);
+
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      color-scheme: dark;
+    }
+
+
+    /* =========================================
+       2. Navigation
+    ========================================= */
+
+    .bg-dashboard .site-header {
+
+      background: rgba(19, 22, 31, 0.96);
+      border-bottom: 1px solid var(--bg-border);
+
+      box-shadow: none;
+
+      backdrop-filter: blur(16px);
+
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .bg-dashboard .nav-links a,
+    .bg-dashboard .dropdown-toggle {
+
+      color: var(--bg-text);
+    }
+
+    .bg-dashboard .nav-links a:hover,
+    .bg-dashboard .dropdown-toggle:hover,
+    .bg-dashboard .dropdown-toggle.bg-active {
+
+      color: var(--bg-blue);
+    }
+
+    .bg-dashboard .dropdown-menu {
+
+      background: #171c28;
+      border: 1px solid #30394b;
+
+      border-radius: 10px;
+
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .bg-dashboard .dropdown-menu a:hover {
+
+      background: rgba(96, 165, 250, 0.10);
+    }
+
+    .bg-dashboard .dropdown-menu a[aria-current="page"] {
+
+      color: var(--bg-blue);
+      background: rgba(96, 165, 250, 0.08);
+    }
+
+
+    /* =========================================
+       3. Main dashboard layout
+    ========================================= */
+
+    .bg-page,
+    .bg-page * {
+
+      box-sizing: border-box;
+    }
+
+    .bg-page {
+
+      width: 100%;
+      max-width: 1200px;
+
+      margin: 0 auto;
+
+      padding: 28px 20px 60px;
+
+      color: var(--bg-text);
+    }
+
+    .bg-page h1,
+    .bg-page h2,
+    .bg-page h3 {
+
+      color: var(--bg-text);
+      letter-spacing: -0.025em;
+    }
+
+    .bg-page p {
+
+      line-height: 1.7;
+    }
+
+
+    /* =========================================
+       4. Hero section
+    ========================================= */
+
+    .bg-hero {
+
+      position: relative;
+      isolation: isolate;
+
+      overflow: hidden;
+
+      padding: 36px;
+
+      border: 1px solid #2b394d;
+      border-radius: 22px;
+
+      margin-bottom: 22px;
+
+      background:
+        radial-gradient(
+          ellipse at 90% 100%,
+          rgba(6, 182, 212, 0.13),
+          transparent 55%
+        ),
+        radial-gradient(
+          ellipse at 15% 0%,
+          rgba(59, 130, 246, 0.19),
+          transparent 65%
+        ),
+        linear-gradient(
+          120deg,
+          #151d2e,
+          #101923
+        );
+    }
+
+    .bg-hero::after {
+
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      z-index: -1;
+
+      pointer-events: none;
+
+      background-image:
+        radial-gradient(
+          circle,
+          rgba(96, 165, 250, 0.35) 1.2px,
+          transparent 1.4px
+        );
+
+      background-size: 10px 10px;
+
+      mask-image:
+        linear-gradient(
+          90deg,
+          transparent 55%,
+          black 100%
+        );
+
+      -webkit-mask-image:
+        linear-gradient(
+          90deg,
+          transparent 55%,
+          black 100%
+        );
+
+      opacity: 0.65;
+    }
+
+    .bg-eyebrow {
+
+      display: flex;
+      align-items: center;
+
+      gap: 8px;
+
+      color: var(--bg-blue);
+
+      font-size: 11px;
+      font-weight: 750;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .bg-status-dot {
+
+      display: inline-block;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: var(--bg-blue);
+
+      box-shadow:
+        0 0 12px rgba(96, 165, 250, 0.8);
+    }
+
+    .bg-hero h1 {
+
+      font-size: clamp(27px, 4vw, 42px);
+
+      font-weight: 750;
+      line-height: 1.15;
+
+      margin: 18px 0 12px;
+    }
+
+    .bg-hero p {
+
+      max-width: 780px;
+
+      margin: 0;
+
+      color: #b7c5d8;
+
+      font-size: 15px;
+    }
+
+
+    /* =========================================
+       5. KPI summary cards
+    ========================================= */
+
+    .bg-kpi-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 14px;
+
+      margin-bottom: 22px;
+    }
+
+    .bg-kpi {
+
+      position: relative;
+
+      overflow: hidden;
+
+      min-height: 130px;
+
+      padding: 24px;
+
+      border-radius: 16px;
+      border: 1px solid var(--bg-border);
+
+      background: var(--bg-card);
+
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .bg-kpi:hover {
+
+      transform: translateY(-3px);
+
+      border-color: #3a4d69;
+
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .bg-kpi::after {
+
+      content: "";
+
+      position: absolute;
+
+      top: 20px;
+      right: 20px;
+
+      width: 46px;
+      height: 46px;
+
+      background-image:
+        radial-gradient(
+          circle,
+          var(--kpi-accent) 1.2px,
+          transparent 1.5px
+        );
+
+      background-size: 9px 9px;
+
+      opacity: 0.35;
+
+      pointer-events: none;
+    }
+
+    .bg-kpi-blue {
+
+      --kpi-accent: #60a5fa;
+    }
+
+    .bg-kpi-purple {
+
+      --kpi-accent: #a78bfa;
+    }
+
+    .bg-kpi-cyan {
+
+      --kpi-accent: #22d3ee;
+    }
+
+    .bg-kpi-value {
+
+      display: block;
+
+      color: var(--kpi-accent);
+
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+      font-size: clamp(28px, 4vw, 38px);
+
+      font-weight: 750;
+
+      font-variant-numeric: tabular-nums;
+
+      line-height: 1.2;
+
+      margin-bottom: 12px;
+    }
+
+    .bg-kpi-label {
+
+      display: block;
+
+      color: #c3cddd;
+
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+
+    /* =========================================
+       6. Dashboard cards
+    ========================================= */
+
+    .bg-card {
+
+      min-width: 0;
+
+      padding: 24px;
+
+      margin-bottom: 22px;
+
+      border: 1px solid var(--bg-border);
+      border-radius: 18px;
+
+      background: var(--bg-card);
+
+      box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .bg-card h2 {
+
+      font-size: 21px;
+      font-weight: 700;
+
+      margin: 0 0 10px;
+    }
+
+    .bg-description {
+
+      color: var(--bg-muted);
+
+      font-size: 14px;
+
+      margin: 0 0 22px;
+    }
+
+
+    /* =========================================
+       7. Interactive filter controls
+    ========================================= */
+
+    .bg-controls {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-bottom: 18px;
+    }
+
+    .bg-control {
+
+      display: flex;
+      flex-direction: column;
+
+      min-width: 0;
+
+      gap: 8px;
+    }
+
+    .bg-control label {
+
+      color: #c1ccdc;
+
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .bg-page select {
+
+      display: block;
+
+      width: 100%;
+      min-width: 0;
+
+      min-height: 43px;
+
+      padding: 10px 12px;
+
+      color: var(--bg-text);
+
+      background: #1a202c;
+
+      border: 1px solid #30394a;
+      border-radius: 8px;
+
+      font-family: inherit;
+      font-size: 13px;
+
+      cursor: pointer;
+
+      transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .bg-page select:hover {
+
+      border-color: #4c6a91;
+    }
+
+    .bg-page select:focus-visible,
+    .bg-page button:focus-visible {
+
+      outline: 2px solid var(--bg-blue);
+
+      outline-offset: 3px;
+    }
+
+    .bg-page select option {
+
+      background: #1a202c;
+      color: var(--bg-text);
+    }
+
+
+    /* =========================================
+       8. Buttons and chart status
+    ========================================= */
+
+    .bg-actions {
+
+      display: flex;
+
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-bottom: 20px;
+    }
+
+    .bg-button {
+
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 7px;
+
+      min-height: 42px;
+
+      padding: 10px 15px;
+
+      background: #1a202c;
+
+      color: #e5edf9;
+
+      border: 1px solid #30394a;
+      border-radius: 8px;
+
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 550;
+
+      cursor: pointer;
+
+      transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+    }
+
+    .bg-button:hover {
+
+      background: #253248;
+
+      border-color: #60a5fa;
+
+      transform: translateY(-1px);
+    }
+
+    .bg-button:active {
+
+      transform: translateY(0);
+    }
+
+    .bg-button-primary {
+
+      color: #9bcaff;
+
+      background: rgba(59, 130, 246, 0.10);
+
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .bg-button svg {
+
+      width: 16px;
+      height: 16px;
+
+      flex-shrink: 0;
+    }
+
+    .bg-chart-status {
+
+      color: var(--bg-muted);
+
+      font-size: 12px;
+
+      margin: 0 0 0 4px;
+    }
+
+
+    /* =========================================
+       9. Bubble graph panel
+    ========================================= */
+
+    .bg-chart-panel {
+
+      position: relative;
+
+      min-width: 0;
+
+      overflow: hidden;
+
+      padding: 12px;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 40%,
+          rgba(59, 130, 246, 0.025),
+          transparent 75%
+        ),
+        #0f131d;
+
+      border: 1px solid #293344;
+      border-radius: 14px;
+    }
+
+    #container {
+
+      width: 100%;
+
+      height: 520px;
+      min-height: 420px;
+
+      margin: 0;
+      padding: 0;
+    }
+
+    .bg-chart-panel .modebar {
+
+      background: transparent !important;
+    }
+
+    .bg-chart-panel .modebar-btn:hover {
+
+      background: rgba(96, 165, 250, 0.12);
+
+      border-radius: 4px;
+    }
+
+    .bg-chart-panel .modebar-btn path {
+
+      fill: #9baac0 !important;
+    }
+
+    .bg-chart-panel .modebar-btn:hover path {
+
+      fill: #60a5fa !important;
+    }
+
+
+    /* =========================================
+       10. Interactive study legend
+    ========================================= */
+
+    .bg-legend {
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin: 20px 0 12px;
+    }
+
+    .bg-legend-item {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 7px 10px;
+
+      border: 1px solid transparent;
+      border-radius: 7px;
+
+      background: transparent;
+
+      color: #c5cfdd;
+
+      font-family: inherit;
+      font-size: 12px;
+
+      cursor: pointer;
+
+      transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        opacity 160ms ease;
+    }
+
+    .bg-legend-item:hover,
+    .bg-legend-item.is-active {
+
+      background: #202a3b;
+
+      border-color: #3b5274;
+    }
+
+    .bg-legend-item.is-muted {
+
+      opacity: 0.4;
+    }
+
+    .bg-legend-dot {
+
+      width: 11px;
+      height: 11px;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+
+      background: var(--study-color, #60a5fa);
+
+      box-shadow:
+        0 0 8px var(--study-color, #60a5fa);
+    }
+
+    .bg-encoding-note {
+
+      text-align: center;
+
+      color: var(--bg-muted);
+
+      font-size: 12px;
+
+      margin: 10px 0 20px;
+    }
+
+
+    /* =========================================
+       11. Selected study details
+    ========================================= */
+
+    .bg-details {
+
+      padding: 22px;
+
+      border: 1px solid #304d70;
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(59, 130, 246, 0.07),
+          rgba(6, 182, 212, 0.025)
+        ),
+        #121b29;
+
+      transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+
+    .bg-details:hover,
+    .bg-details.is-selected {
+
+      border-color: #4384d6;
+
+      box-shadow:
+        0 0 22px rgba(59, 130, 246, 0.07);
+    }
+
+    .bg-details h3 {
+
+      color: #c4dfff;
+
+      font-size: 17px;
+
+      margin: 0 0 16px;
+    }
+
+    .bg-details .bg-control {
+
+      margin-bottom: 18px;
+    }
+
+    .bg-details-content {
+
+      color: #c5d0df;
+
+      font-size: 14px;
+    }
+
+    .bg-details-content p {
+
+      margin: 0 0 10px;
+    }
+
+    .bg-study-name {
+
+      color: var(--bg-text);
+
+      font-size: 20px;
+      font-weight: 700;
+
+      margin-bottom: 5px;
+    }
+
+    .bg-study-year {
+
+      color: var(--bg-muted);
+
+      font-size: 12px;
+
+      margin-bottom: 18px;
+    }
+
+    .bg-detail-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin: 16px 0;
+    }
+
+    .bg-detail-stat {
+
+      padding: 15px;
+
+      background: rgba(11, 13, 18, 0.4);
+
+      border: 1px solid #2a3b52;
+      border-radius: 9px;
+    }
+
+    .bg-detail-label {
+
+      display: block;
+
+      color: var(--bg-muted);
+
+      font-size: 12px;
+
+      margin-bottom: 8px;
+    }
+
+    .bg-detail-value {
+
+      display: block;
+
+      color: #93c5fd;
+
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+      font-size: clamp(18px, 3vw, 27px);
+
+      font-weight: 700;
+
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* =========================================
+       12. Percentage comparison bars
+    ========================================= */
+
+    .bg-summary-list {
+
+      display: flex;
+      flex-direction: column;
+
+      gap: 20px;
+
+      margin-top: 22px;
+    }
+
+    .bg-summary-row {
+
+      min-width: 0;
+    }
+
+    .bg-summary-label {
+
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 12px;
+
+      margin-bottom: 9px;
+
+      color: #d8e2ef;
+
+      font-size: 13px;
+    }
+
+    .bg-summary-percent {
+
+      color: var(--study-color, #60a5fa);
+
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bg-bar-track {
+
+      position: relative;
+
+      width: 100%;
+      height: 13px;
+
+      overflow: hidden;
+
+      border-radius: 3px;
+
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #29313e 0px,
+          #29313e 5px,
+          transparent 5px,
+          transparent 8px
+        );
+    }
+
+    .bg-bar-fill {
+
+      height: 100%;
+
+      width: 0;
+
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--study-color, #60a5fa) 0px,
+          var(--study-color, #60a5fa) 5px,
+          transparent 5px,
+          transparent 8px
+        );
+
+      transition: width 500ms ease;
+    }
+
+    .bg-detail-progress {
+
+      width: 100%;
+      height: 8px;
+
+      margin: 15px 0 10px;
+
+      overflow: hidden;
+
+      background: #283347;
+
+      border-radius: 6px;
+    }
+
+    .bg-detail-progress-fill {
+
+      height: 100%;
+
+      background:
+        linear-gradient(
+          90deg,
+          #3b82f6,
+          #22d3ee
+        );
+
+      border-radius: 6px;
+
+      transition: width 400ms ease;
+    }
+
+
+    /* =========================================
+       13. Visualization reading guide
+    ========================================= */
+
+    .bg-reading-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin: 20px 0;
+    }
+
+    .bg-reading-item {
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 13px;
+
+      padding: 17px;
+
+      background: #10151f;
+
+      border: 1px solid #293344;
+      border-radius: 10px;
+    }
+
+    .bg-reading-icon {
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      width: 38px;
+      height: 38px;
+
+      flex-shrink: 0;
+
+      color: #8cbfff;
+
+      background: rgba(59, 130, 246, 0.09);
+
+      border: 1px solid rgba(59, 130, 246, 0.22);
+
+      border-radius: 9px;
+    }
+
+    .bg-reading-icon svg {
+
+      width: 20px;
+      height: 20px;
+    }
+
+    .bg-reading-item strong {
+
+      display: block;
+
+      color: #e5edf9;
+
+      font-size: 14px;
+
+      margin-bottom: 6px;
+    }
+
+    .bg-reading-item p {
+
+      margin: 0;
+
+      color: var(--bg-muted);
+
+      font-size: 13px;
+
+      line-height: 1.6;
+    }
+
+
+    /* =========================================
+       14. Research interpretation note
+    ========================================= */
+
+    .bg-research-note {
+
+      margin-top: 20px;
+
+      padding: 17px 18px;
+
+      background: rgba(59, 130, 246, 0.045);
+
+      border-left: 3px solid #60a5fa;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .bg-research-note strong {
+
+      display: block;
+
+      color: #a6ceff;
+
+      font-size: 13px;
+
+      margin-bottom: 6px;
+    }
+
+    .bg-research-note p {
+
+      color: #b6c3d5;
+
+      font-size: 13px;
+
+      margin: 0;
+    }
+
+    .bg-source {
+
+      margin: 20px 0 0;
+
+      color: var(--bg-muted);
+
+      font-size: 12px;
+
+      line-height: 1.8;
+    }
+
+    .bg-source strong {
+
+      color: #93c5fd;
+    }
+
+
+    /* =========================================
+       15. Responsive dashboard
+    ========================================= */
+
+    @media (max-width: 900px) {
+
+      .bg-controls {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bg-page {
+
+        padding: 22px 16px 40px;
+      }
+
+      .bg-card {
+
+        padding: 20px;
+      }
+
+      #container {
+
+        height: 480px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .bg-page {
+
+        padding: 16px 12px 36px;
+      }
+
+      .bg-hero {
+
+        padding: 24px 20px;
+
+        border-radius: 15px;
+      }
+
+      .bg-hero h1 {
+
+        font-size: 28px;
+      }
+
+      .bg-hero p {
+
+        font-size: 13px;
+      }
+
+      .bg-kpi-grid {
+
+        gap: 8px;
+      }
+
+      .bg-kpi {
+
+        padding: 14px 10px;
+
+        min-height: 110px;
+
+        border-radius: 11px;
+      }
+
+      .bg-kpi-value {
+
+        font-size: 24px;
+      }
+
+      .bg-kpi-label {
+
+        font-size: 11px;
+      }
+
+      .bg-kpi::after {
+
+        width: 25px;
+        height: 25px;
+
+        top: 10px;
+        right: 8px;
+
+        background-size: 7px 7px;
+
+        opacity: 0.18;
+      }
+
+      .bg-card {
+
+        padding: 15px;
+
+        border-radius: 13px;
+      }
+
+      .bg-card h2 {
+
+        font-size: 19px;
+      }
+
+      .bg-controls {
+
+        gap: 10px;
+      }
+
+      .bg-chart-panel {
+
+        padding: 2px;
+      }
+
+      #container {
+
+        height: 420px;
+        min-height: 380px;
+      }
+
+      .bg-chart-status {
+
+        width: 100%;
+
+        margin: 4px 0 0;
+      }
+
+      .bg-details {
+
+        padding: 15px;
+      }
+
+      .bg-detail-grid {
+
+        grid-template-columns: 1fr;
+      }
+
+      .bg-reading-grid {
+
+        grid-template-columns: 1fr;
+      }
+
+      .bg-legend {
+
+        gap: 4px;
+      }
+
+      .bg-legend-item {
+
+        font-size: 11px;
+
+        padding: 6px;
+      }
+    }
+
+
+    /* =========================================
+       16. Reduced motion accessibility
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .bg-page *,
+      .bg-page *::before,
+      .bg-page *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ========================================
+   Bottom page navigation
+======================================== */
+
+.bg-bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  margin-bottom: 20px;
+}
+
+.bg-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 22px;
+  background: #131C2C;
+  border: 1px solid #304A70;
+  border-radius: 12px;
+  color: #93C5FD;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.bg-nav-button:hover {
+  background: #1B304D;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.20);
+  transform: translateY(-2px);
+}
+
+.bg-nav-button:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .bg-bottom-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bg-nav-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+  </style>
+
 </head>
-<body>
+
+
+<body class="bg-dashboard">
+
+
+  <!-- =======================================
+       Website navigation
+  ======================================== -->
+
   <header class="site-header">
+
     <nav class="nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="20" cy="20" r="18" fill="#fff" stroke="#7b8794" stroke-width="2"/>
-          <rect x="9" y="10.5" width="22" height="19" rx="7.5" fill="#5d646e"/>
-          <ellipse cx="15.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <ellipse cx="24.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z" fill="#fff"/>
+
+      <a
+        class="logo"
+        href="index.html"
+        aria-label="Outcomes of Assistive Robots for Dementia Patients, home"
+      >
+
+        <svg
+          viewBox="0 0 40 40"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <circle
+            cx="20"
+            cy="20"
+            r="18"
+            fill="#fff"
+            stroke="#7b8794"
+            stroke-width="2"
+          />
+
+          <rect
+            x="9"
+            y="10.5"
+            width="22"
+            height="19"
+            rx="7.5"
+            fill="#5d646e"
+          />
+
+          <ellipse
+            cx="15.5"
+            cy="18"
+            rx="1.7"
+            ry="2.4"
+            fill="#fff"
+          />
+
+          <ellipse
+            cx="24.5"
+            cy="18"
+            rx="1.7"
+            ry="2.4"
+            fill="#fff"
+          />
+
+          <path
+            d="M15.5 22.5 Q20 27.5 24.5 22.5 Z"
+            fill="#fff"
+          />
+
         </svg>
+
       </a>
+
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li class="dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="visualizations-menu">Visualizations</button>
-          <ul class="dropdown-menu" id="visualizations-menu">
-            <li><a href="wordcloud.html">Word Cloud</a></li>
-            <li><a href="bubbles.html">Bubble Graph</a></li>
-            <li><a href="matrix.html">Matrix</a></li>
-          </ul>
+
+        <li>
+          <a href="index.html">Home</a>
         </li>
-        <li><a href="statistics.html">Statistics</a></li>
+
+        <li class="dropdown">
+
+          <button
+            class="dropdown-toggle bg-active"
+            type="button"
+            aria-expanded="false"
+            aria-controls="visualizations-menu"
+          >
+            Visualizations
+          </button>
+
+          <ul
+            class="dropdown-menu"
+            id="visualizations-menu"
+          >
+
+            <li>
+              <a href="wordcloud.html">
+                Word Cloud
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="bubbles.html"
+                aria-current="page"
+              >
+                Bubble Graph
+              </a>
+            </li>
+
+            <li>
+              <a href="matrix.html">
+                Matrix
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="statistics.html">
+            Statistics
+          </a>
+        </li>
+
       </ul>
+
     </nav>
+
   </header>
-  <body>
-    <div id="container"></div>
-    <script src="js/BubbleGraph.js" defer></script>
-    
-  </body>
+
+
+  <!-- =======================================
+       Main dashboard
+  ======================================== -->
+
+  <main class="bg-page">
+
+
+    <!-- Hero section -->
+
+    <section
+      class="bg-hero"
+      aria-labelledby="bubble-page-title"
+    >
+
+      <div class="bg-eyebrow">
+
+        <span
+          class="bg-status-dot"
+          aria-hidden="true"
+        ></span>
+
+        Interactive Research Visualization
+
+      </div>
+
+      <h1 id="bubble-page-title">
+        Exploring Assistive Robot Studies
+      </h1>
+
+      <p>
+        Compare study population sizes and the representation
+        of participants with dementia across five research
+        publications on assistive robots.
+      </p>
+
+    </section>
+
+
+    <!-- KPI summary cards -->
+
+    <section
+      class="bg-kpi-grid"
+      aria-label="Research dataset summary"
+    >
+
+      <article class="bg-kpi bg-kpi-blue">
+
+        <span
+          class="bg-kpi-value"
+          id="bg-kpi-studies"
+        >
+          5
+        </span>
+
+        <span class="bg-kpi-label">
+          Research publications
+        </span>
+
+      </article>
+
+
+      <article class="bg-kpi bg-kpi-purple">
+
+        <span
+          class="bg-kpi-value"
+          id="bg-kpi-participants"
+        >
+          1,599
+        </span>
+
+        <span class="bg-kpi-label">
+          Summed participant counts
+        </span>
+
+      </article>
+
+
+      <article class="bg-kpi bg-kpi-cyan">
+
+        <span
+          class="bg-kpi-value"
+          id="bg-kpi-dementia"
+        >
+          1,212
+        </span>
+
+        <span class="bg-kpi-label">
+          Summed dementia counts
+        </span>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================
+         Interactive bubble graph
+    ====================================== -->
+
+    <section
+      class="bg-card"
+      aria-labelledby="bubble-explorer-title"
+    >
+
+      <h2 id="bubble-explorer-title">
+        Study Population Explorer
+      </h2>
+
+      <p class="bg-description">
+
+        Filter publications, explore bubble sizes,
+        hover for research information, or select
+        a bubble to examine its study population.
+
+      </p>
+
+
+      <!-- Interactive controls -->
+
+      <div class="bg-controls">
+
+
+        <!-- Study filter -->
+
+        <div class="bg-control">
+
+          <label for="bg-study-filter">
+            Study
+          </label>
+
+          <select id="bg-study-filter">
+
+            <option value="all">
+              All studies
+            </option>
+
+            <option value="Gustafsson et al">
+              Gustafsson et al. (2015)
+            </option>
+
+            <option value="Jones et al">
+              Jones et al. (2018)
+            </option>
+
+            <option value="Koh et al">
+              Koh et al. (2021)
+            </option>
+
+            <option value="Yu et al">
+              Yu et al. (2022)
+            </option>
+
+            <option value="Rigaud et al">
+              Rigaud et al. (2024)
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Publication year filter -->
+
+        <div class="bg-control">
+
+          <label for="bg-year-filter">
+            Publication year
+          </label>
+
+          <select id="bg-year-filter">
+
+            <option value="all">
+              All years
+            </option>
+
+            <option value="2015">
+              2015
+            </option>
+
+            <option value="2018">
+              2018
+            </option>
+
+            <option value="2021">
+              2021
+            </option>
+
+            <option value="2022">
+              2022
+            </option>
+
+            <option value="2024">
+              2024
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Chart view -->
+
+        <div class="bg-control">
+
+          <label for="bg-view-filter">
+            Chart view
+          </label>
+
+          <select id="bg-view-filter">
+
+            <option value="full">
+              Full dataset
+            </option>
+
+            <option value="small">
+              Small studies (300 or fewer)
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Study label control -->
+
+        <div class="bg-control">
+
+          <label for="bg-label-filter">
+            Study labels
+          </label>
+
+          <select id="bg-label-filter">
+
+            <option value="show">
+              Show labels
+            </option>
+
+            <option value="hide">
+              Hide labels
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- Action buttons -->
+
+      <div class="bg-actions">
+
+        <button
+          type="button"
+          class="bg-button"
+          id="bg-reset"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <path d="M3 12a9 9 0 1 1 9 9"/>
+
+            <path d="M3 5v7h7"/>
+
+          </svg>
+
+          Reset filters
+
+        </button>
+
+
+        <button
+          type="button"
+          class="bg-button bg-button-primary"
+          id="bg-download"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <path d="M12 3v12"/>
+
+            <path d="m7 10 5 5 5-5"/>
+
+            <path d="M4 17v4h16v-4"/>
+
+          </svg>
+
+          Download PNG
+
+        </button>
+
+
+        <p
+          class="bg-chart-status"
+          id="bg-chart-status"
+          role="status"
+          aria-live="polite"
+        >
+
+          Showing 5 of 5 research publications
+
+        </p>
+
+      </div>
+
+
+      <!-- Plotly graph container -->
+
+      <div class="bg-chart-panel">
+
+        <div
+          id="container"
+          role="region"
+          aria-label="Interactive bubble graph comparing total participants and participants with dementia"
+        ></div>
+
+      </div>
+
+
+      <!-- Interactive study legend -->
+
+      <div
+        class="bg-legend"
+        id="bg-study-legend"
+        aria-label="Interactive study legend"
+      ></div>
+
+
+      <!-- Explanation of visual encodings -->
+
+      <p class="bg-encoding-note">
+
+        Bubble area represents dementia percentage.
+        Color identifies publication year.
+        A hollow marker represents 0%.
+
+      </p>
+
+
+      <!-- ===================================
+           Selected study details
+      ==================================== -->
+
+      <section
+        class="bg-details"
+        id="bg-details-panel"
+        aria-labelledby="bg-details-title"
+      >
+
+        <h3 id="bg-details-title">
+
+          Selected Study Details
+
+        </h3>
+
+        <div class="bg-control">
+
+          <label for="bg-study-select">
+
+            Explore a study
+
+          </label>
+
+          <select id="bg-study-select">
+
+            <option value="">
+
+              Choose a visible study
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <div
+          class="bg-details-content"
+          id="bg-study-details"
+          aria-live="polite"
+        >
+
+          <p>
+
+            Select a bubble, study name, or publication
+            from the dropdown to explore its participant
+            counts and dementia percentage.
+
+          </p>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- =====================================
+         Dementia percentage comparison
+    ====================================== -->
+
+    <section
+      class="bg-card"
+      aria-labelledby="bg-summary-title"
+    >
+
+      <h2 id="bg-summary-title">
+
+        Study Population Summary
+
+      </h2>
+
+      <p class="bg-description">
+
+        Percentage of participants with dementia
+        in each publication, calculated from the
+        original dataset. This summary includes
+        all five publications, independent of
+        the graph filters.
+
+      </p>
+
+      <div
+        class="bg-summary-list"
+        id="bg-summary-list"
+        aria-label="Dementia percentage by publication"
+      ></div>
+
+    </section>
+
+
+    <!-- =====================================
+         How to read the visualization
+    ====================================== -->
+
+    <section
+      class="bg-card"
+      aria-labelledby="bg-guide-title"
+    >
+
+      <h2 id="bg-guide-title">
+
+        How to Read This Visualization
+
+      </h2>
+
+      <p class="bg-description">
+
+        Each bubble represents one research publication.
+        Four visual encodings help compare study population
+        sizes and dementia representation.
+
+      </p>
+
+
+      <div class="bg-reading-grid">
+
+
+        <!-- Horizontal position -->
+
+        <article class="bg-reading-item">
+
+          <div
+            class="bg-reading-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <path d="M3 12h18"/>
+
+              <path d="m16 7 5 5-5 5"/>
+
+            </svg>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Horizontal Position
+            </strong>
+
+            <p>
+
+              The X-axis represents the total number
+              of participants reported in a publication.
+
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- Vertical position -->
+
+        <article class="bg-reading-item">
+
+          <div
+            class="bg-reading-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <path d="M12 21V3"/>
+
+              <path d="m7 8 5-5 5 5"/>
+
+            </svg>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Vertical Position
+            </strong>
+
+            <p>
+
+              The Y-axis represents the number of
+              participants reported with dementia.
+
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- Bubble size -->
+
+        <article class="bg-reading-item">
+
+          <div
+            class="bg-reading-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+
+              <circle cx="12" cy="12" r="9"/>
+
+              <circle cx="12" cy="12" r="5"/>
+
+              <circle cx="12" cy="12" r="1.5"/>
+
+            </svg>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Bubble Size
+            </strong>
+
+            <p>
+
+              Larger bubble areas represent higher
+              percentages of participants with dementia.
+              A hollow marker identifies a zero percentage.
+
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- Bubble color -->
+
+        <article class="bg-reading-item">
+
+          <div
+            class="bg-reading-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+
+              <circle
+                cx="7"
+                cy="7"
+                r="4"
+                fill="#60a5fa"
+              />
+
+              <circle
+                cx="17"
+                cy="7"
+                r="4"
+                fill="#fb923c"
+              />
+
+              <circle
+                cx="7"
+                cy="17"
+                r="4"
+                fill="#34d399"
+              />
+
+              <circle
+                cx="17"
+                cy="17"
+                r="4"
+                fill="#a78bfa"
+              />
+
+            </svg>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Bubble Color
+            </strong>
+
+            <p>
+
+              Different colors distinguish publication
+              years and help identify individual studies.
+
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- Scientific interpretation -->
+
+      <div class="bg-research-note">
+
+        <strong>
+
+          Important Research Interpretation
+
+        </strong>
+
+        <p>
+
+          This visualization describes the composition
+          of study populations, not the effectiveness
+          of assistive robots. Summed participant counts
+          are descriptive and may include overlapping
+          populations across publications. A zero value
+          represents the original dataset coding and
+          should not be interpreted as evidence that
+          an intervention was ineffective.
+
+        </p>
+
+      </div>
+
+
+      <!-- Data sources -->
+
+      <p class="bg-source">
+
+        <strong>Data sources:</strong>
+
+        Gustafsson et al. (2015),
+        Jones et al. (2018),
+        Koh et al. (2021),
+        Yu et al. (2022), and
+        Rigaud et al. (2024),
+        as represented in the original project dataset.
+
+      </p>
+
+    </section>
+
+    <!-- Bottom Page Navigation -->
+
+<nav class="bg-bottom-nav"
+     aria-label="Visualization page navigation">
+
+  <a href="wordcloud.html" class="bg-nav-button">
+    ← Back to Word Cloud
+  </a>
+
+  <a href="matrix.html" class="bg-nav-button">
+    Explore Matrix →
+  </a>
+
+</nav>
+
+  </main>
+
+
+  <!-- =======================================
+       Bubble graph JavaScript
+  ======================================== -->
+
+  <script src="js/BubbleGraph.js" defer></script>
+
+</body>
+
 </html>
