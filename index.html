@@ -1,75 +1,1423 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Outcomes of Assistive Robots for Dementia Patients</title>
-  <meta name="description" content="Interactive visualizations of what published studies report about assistive robots for people living with dementia.">
+
+  <meta name="description"
+        content="Interactive visualizations of what published studies report about assistive robots for people living with dementia.">
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
   <script src="js/nav.js" defer></script>
   <script src="js/home.js" defer></script>
+
+  <style>
+
+    /* =========================================
+       Home Page - Dark Theme
+    ========================================= */
+
+    body.home-dark {
+      --home-bg: #0f111a;
+      --home-panel: #171820;
+      --home-border: #2a3142;
+      --home-text: #f1f5f9;
+      --home-muted: #b8c5d6;
+      --home-blue: #60a5fa;
+      --home-purple: #a78bfa;
+      --home-cyan: #22d3ee;
+
+      margin: 0;
+      min-height: 100vh;
+      color: var(--home-text);
+
+      background:
+        radial-gradient(
+          ellipse at 0% 0%,
+          rgba(59, 130, 246, 0.07),
+          transparent 45%
+        ),
+        #0f111a;
+
+      color-scheme: dark;
+    }
+
+    .home-dark * {
+      box-sizing: border-box;
+    }
+
+
+    /* =========================================
+       Navigation Bar
+    ========================================= */
+
+    .home-dark .site-header {
+      background: rgba(21, 24, 34, 0.97);
+      border-bottom: 1px solid #292e3c;
+      box-shadow: none;
+      backdrop-filter: blur(16px);
+    }
+
+    .home-dark .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .home-dark .nav-links a,
+    .home-dark .dropdown-toggle {
+      color: #e2e8f0;
+    }
+
+    .home-dark .nav-links a:hover,
+    .home-dark .dropdown-toggle:hover {
+      color: #60a5fa;
+    }
+
+    .home-dark .nav-links a[aria-current="page"] {
+      color: #60a5fa;
+      border-bottom-color: #a78bfa;
+    }
+
+    .home-dark .dropdown-menu {
+      background: #1a202d;
+      border: 1px solid #344258;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .home-dark .dropdown-menu a {
+      color: #dbeafe;
+    }
+
+    .home-dark .dropdown-menu a:hover {
+      background: #25344a;
+      color: #ffffff;
+    }
+
+
+    /* =========================================
+       Main Page Layout
+    ========================================= */
+
+    .home-dark .home-page {
+      width: min(1200px, calc(100% - 48px));
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+
+    /* =========================================
+       Hero Section
+    ========================================= */
+
+    .home-dark .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 30px;
+      min-height: 440px;
+      padding: 48px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #2b3d56;
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          120deg,
+          #1b2b46 0%,
+          #172234 55%,
+          #102d35 100%
+        );
+    }
+
+    /* Decorative dotted pattern */
+
+    .home-dark .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 48%;
+
+      background-image:
+        radial-gradient(
+          rgba(96, 165, 250, 0.17) 1px,
+          transparent 1px
+        );
+
+      background-size: 12px 12px;
+
+      mask-image:
+        linear-gradient(
+          to right,
+          transparent,
+          black
+        );
+
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+
+    /* =========================================
+       Animated Background
+    ========================================= */
+
+    .home-dark .hero-background {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .home-dark .floating-shape {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      filter: blur(12px);
+      opacity: 0.18;
+      animation: homeShapeFloat 9s ease-in-out infinite;
+    }
+
+    .home-dark .shape-1 {
+      width: 260px;
+      height: 260px;
+      top: -120px;
+      right: 8%;
+      background: #8b5cf6;
+    }
+
+    .home-dark .shape-2 {
+      width: 190px;
+      height: 190px;
+      bottom: -100px;
+      left: 35%;
+      background: #22d3ee;
+      animation-delay: -3s;
+    }
+
+    .home-dark .shape-3 {
+      width: 150px;
+      height: 150px;
+      top: 35%;
+      right: -60px;
+      background: #3b82f6;
+      animation-delay: -6s;
+    }
+
+    @keyframes homeShapeFloat {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(12px, -24px);
+      }
+    }
+
+
+    /* =========================================
+       Hero Text
+    ========================================= */
+
+    .home-dark .hero-text {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .home-dark .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .home-dark .hero-eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #60a5fa;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+    }
+
+    .home-dark .hero h1 {
+      margin: 0 0 22px;
+      color: #f1f5f9;
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+    }
+
+    .home-dark .hero-title-accent {
+      color: #93c5fd;
+    }
+
+    .home-dark .hero-text p {
+      max-width: 580px;
+      margin: 0 0 25px;
+      color: #c4d2e5;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+
+    /* =========================================
+       Research Tags
+    ========================================= */
+
+    .home-dark .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 0;
+    }
+
+    .home-dark .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      background: rgba(59, 130, 246, 0.09);
+      border: 1px solid rgba(96, 165, 250, 0.23);
+      border-radius: 30px;
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+
+    /* =========================================
+       Statistics Button
+    ========================================= */
+
+    .home-dark .home-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 13px 19px;
+      border: 1px solid #435774;
+      border-radius: 9px;
+      color: #dbeafe;
+      background: #1c2a40;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .home-dark .home-button-primary {
+      background: #25466c;
+      border-color: #5489c8;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, 0.13);
+    }
+
+    .home-dark .home-button:hover {
+      transform: translateY(-3px);
+      background: #31547c;
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.18);
+    }
+
+    .home-dark .home-button:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 4px;
+    }
+
+
+    /* =========================================
+       Original Robot Illustration
+    ========================================= */
+
+    .home-dark .hero-art {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .home-dark .hero-art svg {
+      display: block;
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+
+      filter:
+        drop-shadow(
+          0 12px 22px rgba(0, 0, 0, 0.2)
+        );
+    }
+
+
+    /* =========================================
+       Research Summary Cards
+    ========================================= */
+
+    .home-dark .home-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .home-dark .summary-card {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      background: #171820;
+      border: 1px solid #2a3142;
+      border-radius: 16px;
+
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .home-dark .summary-card:hover {
+      transform: translateY(-3px);
+      border-color: #435774;
+    }
+
+    .home-dark .summary-card::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+
+      background-image:
+        radial-gradient(
+          currentColor 1px,
+          transparent 1px
+        );
+
+      background-size: 7px 7px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .home-dark .summary-blue {
+      color: #60a5fa;
+    }
+
+    .home-dark .summary-purple {
+      color: #a78bfa;
+    }
+
+    .home-dark .summary-cyan {
+      color: #22d3ee;
+    }
+
+    .home-dark .summary-value {
+      display: block;
+      margin-bottom: 12px;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-dark .summary-label {
+      display: block;
+      color: #dbe4f0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .home-dark .summary-note {
+      margin: 12px 0 0;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+
+    /* =========================================
+       Section Heading
+    ========================================= */
+
+    .home-dark .home-section-heading {
+      margin-top: 38px;
+      margin-bottom: 20px;
+    }
+
+    .home-dark .section-eyebrow {
+      margin-bottom: 9px;
+      color: #60a5fa;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .home-dark .home-section-heading h2 {
+      margin: 0 0 8px;
+      color: #f1f5f9;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.5px;
+    }
+
+    .home-dark .home-section-heading p {
+      margin: 0;
+      color: #aebed1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+
+    /* =========================================
+       Visualization Cards
+    ========================================= */
+
+    .home-dark .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      scroll-margin-top: 100px;
+    }
+
+    .home-dark .tile {
+      --tile-accent: #60a5fa;
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 320px;
+      padding: 24px;
+      overflow: hidden;
+      background: #171820;
+      border: 1px solid #2a3142;
+      border-radius: 17px;
+      color: #f1f5f9;
+      text-align: left;
+      text-decoration: none;
+      box-shadow: none;
+
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .home-dark .tile-wordcloud {
+      --tile-accent: #60a5fa;
+    }
+
+    .home-dark .tile-bubbles {
+      --tile-accent: #a78bfa;
+    }
+
+    .home-dark .tile-matrix {
+      --tile-accent: #22d3ee;
+    }
+
+    .home-dark .tile:hover {
+      transform: translateY(-6px);
+      background: #1a1e29;
+      border-color: var(--tile-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .home-dark .tile:focus-visible {
+      outline: 2px solid var(--tile-accent);
+      outline-offset: 4px;
+    }
+
+    .home-dark .tile-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: var(--tile-accent);
+    }
+
+    .home-dark .tile-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .home-dark .tile h2 {
+      margin: 0 0 8px;
+      color: #f1f5f9;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .home-dark .tile p {
+      margin: 0 0 16px;
+      color: #b8c5d6;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+
+    /* =========================================
+       Visualization Preview Area
+    ========================================= */
+
+    .home-dark .tile-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 145px;
+      margin: auto 0 16px;
+      padding: 12px;
+      overflow: hidden;
+      background: #121620;
+      border: 1px solid #252e3e;
+      border-radius: 10px;
+    }
+
+    .home-dark .tile-preview svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .home-dark .tile-preview svg text {
+      font-family: inherit;
+    }
+
+    .home-dark .tile-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      color: var(--tile-accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .home-dark .tile-link-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .home-dark .tile:hover .tile-link-arrow {
+      transform: translateX(5px);
+    }
+
+
+    /* =========================================
+       Research and Statistics Section
+    ========================================= */
+
+    .home-dark .research-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 26px;
+      padding: 28px;
+
+      background:
+        linear-gradient(
+          110deg,
+          #18263b,
+          #171e2c
+        );
+
+      border: 1px solid #30425c;
+      border-radius: 16px;
+    }
+
+    .home-dark .research-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .home-dark .research-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: #233750;
+      border: 1px solid #3b5577;
+      border-radius: 12px;
+      color: #93c5fd;
+    }
+
+    .home-dark .research-icon svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .home-dark .research-banner h2 {
+      margin: 0 0 8px;
+      color: #f1f5f9;
+      font-size: 21px;
+      font-weight: 750;
+    }
+
+    .home-dark .research-banner p {
+      max-width: 650px;
+      margin: 0;
+      color: #b8c5d6;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .home-dark .research-banner .home-button {
+      flex-shrink: 0;
+    }
+
+
+    /* =========================================
+       Research Interpretation Note
+    ========================================= */
+
+    .home-dark .home-research-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 17px 20px;
+      background: #151a25;
+      border: 1px solid #293345;
+      border-left: 3px solid #60a5fa;
+      border-radius: 8px;
+      color: #aebed1;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .home-dark .home-research-note strong {
+      color: #93c5fd;
+    }
+
+    .home-dark .home-research-note svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      fill: none;
+      stroke: #60a5fa;
+      stroke-width: 1.7;
+    }
+
+
+    /* =========================================
+       Footer
+    ========================================= */
+
+    .home-dark .home-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #293345;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+
+    /* =========================================
+       Responsive Design
+    ========================================= */
+
+    @media (max-width: 950px) {
+
+      .home-dark .hero {
+        grid-template-columns: 1.1fr 1fr;
+        min-height: 400px;
+        padding: 32px;
+        gap: 20px;
+      }
+
+      .home-dark .tile {
+        padding: 18px;
+      }
+
+    }
+
+    @media (max-width: 750px) {
+
+      .home-dark .home-page {
+        width: calc(100% - 30px);
+        padding-top: 16px;
+      }
+
+      .home-dark .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 28px;
+        gap: 25px;
+      }
+
+      .home-dark .hero h1 {
+        font-size: clamp(30px, 7vw, 44px);
+      }
+
+      .home-dark .hero-art {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .home-dark .home-summary {
+        gap: 10px;
+      }
+
+      .home-dark .summary-card {
+        padding: 17px;
+      }
+
+      .home-dark .summary-card::after {
+        display: none;
+      }
+
+      .home-dark .summary-label {
+        font-size: 11px;
+      }
+
+      .home-dark .tiles {
+        grid-template-columns: 1fr;
+      }
+
+      .home-dark .tile {
+        min-height: auto;
+        padding: 22px;
+      }
+
+      .home-dark .research-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+      }
+
+    }
+
+    @media (max-width: 420px) {
+
+      .home-dark .hero {
+        padding: 22px;
+      }
+
+      .home-dark .home-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .home-dark .summary-card {
+        padding: 20px;
+      }
+
+      .home-dark .research-banner-content {
+        flex-direction: column;
+      }
+
+    }
+
+
+    /* =========================================
+       Reduced Motion Accessibility
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .home-dark .floating-shape {
+        animation: none !important;
+      }
+
+      .home-dark .tile,
+      .home-dark .home-button,
+      .home-dark .summary-card,
+      .home-dark .tile-link-arrow {
+        transition: none !important;
+      }
+
+      .home-dark .tile:hover,
+      .home-dark .home-button:hover,
+      .home-dark .summary-card:hover {
+        transform: none;
+      }
+
+    }
+
+  </style>
+
 </head>
-<body>
+
+
+<body class="home-dark">
+
+  <!-- =========================================
+       Navigation Bar
+  ========================================== -->
+
   <header class="site-header">
+
     <nav class="nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="20" cy="20" r="18" fill="#fff" stroke="#7b8794" stroke-width="2"/>
-          <rect x="9" y="10.5" width="22" height="19" rx="7.5" fill="#5d646e"/>
-          <ellipse cx="15.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <ellipse cx="24.5" cy="18" rx="1.7" ry="2.4" fill="#fff"/>
-          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z" fill="#fff"/>
+
+      <a class="logo"
+         href="index.html"
+         aria-label="Outcomes of Assistive Robots for Dementia Patients, home">
+
+        <svg viewBox="0 0 40 40"
+             aria-hidden="true"
+             focusable="false">
+
+          <circle cx="20"
+                  cy="20"
+                  r="18"
+                  fill="#fff"
+                  stroke="#7b8794"
+                  stroke-width="2"/>
+
+          <rect x="9"
+                y="10.5"
+                width="22"
+                height="19"
+                rx="7.5"
+                fill="#5d646e"/>
+
+          <ellipse cx="15.5"
+                   cy="18"
+                   rx="1.7"
+                   ry="2.4"
+                   fill="#fff"/>
+
+          <ellipse cx="24.5"
+                   cy="18"
+                   rx="1.7"
+                   ry="2.4"
+                   fill="#fff"/>
+
+          <path d="M15.5 22.5 Q20 27.5 24.5 22.5 Z"
+                fill="#fff"/>
+
         </svg>
+
       </a>
+
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li class="dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="visualizations-menu">Visualizations</button>
-          <ul class="dropdown-menu" id="visualizations-menu">
-            <li><a href="wordcloud.html">Word Cloud</a></li>
-            <li><a href="bubbles.html">Bubble Graph</a></li>
-            <li><a href="matrix.html">Matrix</a></li>
-          </ul>
+
+        <li>
+          <a href="index.html" aria-current="page">
+            Home
+          </a>
         </li>
-        <li><a href="statistics.html">Statistics</a></li>
+
+        <li class="dropdown">
+
+          <button class="dropdown-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="visualizations-menu">
+
+            Visualizations
+
+          </button>
+
+          <ul class="dropdown-menu"
+              id="visualizations-menu">
+
+            <li>
+              <a href="wordcloud.html">Word Cloud</a>
+            </li>
+
+            <li>
+              <a href="bubbles.html">Bubble Graph</a>
+            </li>
+
+            <li>
+              <a href="matrix.html">Matrix</a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="statistics.html">Statistics</a>
+        </li>
+
       </ul>
+
     </nav>
+
   </header>
 
-  <main>
+
+  <main class="home-page">
+
+    <!-- =========================================
+         Hero Section
+    ========================================== -->
+
     <section class="hero">
-  <div class="hero-background" aria-hidden="true">
-    <span class="floating-shape shape-1"></span>
-    <span class="floating-shape shape-2"></span>
-    <span class="floating-shape shape-3"></span>
-  </div>
 
-  <div class="hero-text">
-        <h1>Outcomes of<br>Assistive Robots<br>for Dementia Patients</h1>
-        <p>Explore what published studies report about how assistive robots affect people living with dementia, from mood and agitation to social interaction and quality of life.</p>
-        <a class="button" href="statistics.html">Explore the Data <span aria-hidden="true">→</span></a>
+      <div class="hero-background" aria-hidden="true">
+
+        <span class="floating-shape shape-1"></span>
+        <span class="floating-shape shape-2"></span>
+        <span class="floating-shape shape-3"></span>
+
       </div>
-      <div class="hero-art" id="hero-art"></div>
+
+      <div class="hero-text">
+
+        <div class="hero-eyebrow">
+
+          <span class="hero-eyebrow-dot"></span>
+
+          Interactive Research Explorer
+
+        </div>
+
+        <h1>
+
+          Outcomes of<br>
+
+          <span class="hero-title-accent">
+            Assistive Robots
+          </span>
+
+          <br>
+
+          for Dementia Patients
+
+        </h1>
+
+        <p>
+
+          Explore what published studies report about
+          assistive robots for people living with dementia,
+          from mood and agitation to social interaction
+          and quality of life.
+
+        </p>
+
+        <div class="hero-tags">
+
+          <span class="hero-tag">
+            5 Research Studies
+          </span>
+
+          <span class="hero-tag">
+            2015–2024
+          </span>
+
+          <span class="hero-tag">
+            3 Interactive Visualizations
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Original illustration generated by home.js -->
+
+      <div class="hero-art"
+           id="hero-art"
+           role="img"
+           aria-label="Illustration of an assistive robot supporting an older adult">
+      </div>
+
     </section>
 
-    <section class="tiles" id="visualizations" aria-label="Visualizations">
-      <a class="tile" href="wordcloud.html">
-        <h2>Word Cloud</h2>
-        <p>View common outcomes</p>
-        <div class="tile-preview" id="preview-wordcloud" aria-hidden="true"></div>
-      </a>
-      <a class="tile" href="bubbles.html">
-        <h2>Bubble Graph</h2>
-        <p>Compare study sizes</p>
-        <div class="tile-preview" id="preview-bubbles" aria-hidden="true"></div>
-      </a>
-      <a class="tile" href="matrix.html">
-        <h2>Matrix</h2>
-        <p>Compare outcomes</p>
-        <div class="tile-preview" id="preview-matrix" aria-hidden="true"></div>
-      </a>
+
+    <!-- =========================================
+         Research Summary
+    ========================================== -->
+
+    <section class="home-summary"
+             aria-label="Research summary">
+
+      <article class="summary-card summary-blue">
+
+        <span class="summary-value">
+          5
+        </span>
+
+        <span class="summary-label">
+          Research publications
+        </span>
+
+      </article>
+
+      <article class="summary-card summary-purple">
+
+        <span class="summary-value">
+          1,599
+        </span>
+
+        <span class="summary-label">
+          Summed participant counts
+        </span>
+
+      </article>
+
+      <article class="summary-card summary-cyan">
+
+        <span class="summary-value">
+          1,212
+        </span>
+
+        <span class="summary-label">
+          Summed dementia counts
+        </span>
+
+      </article>
+
     </section>
+
+    <p class="summary-note">
+
+      Participant counts are summed across the five
+      publications represented in the Bubble Graph.
+      These totals may include overlapping study populations
+      and do not necessarily represent unique individuals.
+
+    </p>
+
+
+    <!-- =========================================
+         Visualization Section Heading
+    ========================================== -->
+
+    <div class="home-section-heading">
+
+      <div class="section-eyebrow">
+        Interactive Exploration
+      </div>
+
+      <h2>Explore Our Visualizations</h2>
+
+      <p>
+
+        Discover research terminology, compare study
+        populations, and explore reported outcomes
+        through three interactive visualizations.
+
+      </p>
+
+    </div>
+
+
+    <!-- =========================================
+         Visualization Cards
+    ========================================== -->
+
+    <section class="tiles"
+             id="visualizations"
+             aria-label="Visualizations">
+
+      <!-- Word Cloud -->
+
+      <a class="tile tile-wordcloud"
+         href="wordcloud.html">
+
+        <div class="tile-icon" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24">
+
+            <path d="M7 18h11a4 4 0 0 0 .6-8
+                     6 6 0 0 0-11.5-1.5
+                     A4.8 4.8 0 0 0 7 18Z"/>
+
+          </svg>
+
+        </div>
+
+        <h2>Word Cloud</h2>
+
+        <p>
+
+          Discover frequently occurring research terms
+          and explore terminology shared across the
+          five publications.
+
+        </p>
+
+        <div class="tile-preview"
+             id="preview-wordcloud"
+             aria-hidden="true">
+        </div>
+
+        <span class="tile-link">
+
+          Explore Word Cloud
+
+          <span class="tile-link-arrow"
+                aria-hidden="true">→</span>
+
+        </span>
+
+      </a>
+
+
+      <!-- Bubble Graph -->
+
+      <a class="tile tile-bubbles"
+         href="bubbles.html">
+
+        <div class="tile-icon" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24">
+
+            <circle cx="8" cy="15" r="5"/>
+            <circle cx="16" cy="6" r="4"/>
+            <circle cx="18" cy="18" r="3"/>
+
+          </svg>
+
+        </div>
+
+        <h2>Bubble Graph</h2>
+
+        <p>
+
+          Compare study population sizes and the
+          representation of participants with dementia
+          across research publications.
+
+        </p>
+
+        <div class="tile-preview"
+             id="preview-bubbles"
+             aria-hidden="true">
+        </div>
+
+        <span class="tile-link">
+
+          Explore Bubble Graph
+
+          <span class="tile-link-arrow"
+                aria-hidden="true">→</span>
+
+        </span>
+
+      </a>
+
+
+      <!-- Matrix -->
+
+      <a class="tile tile-matrix"
+         href="matrix.html">
+
+        <div class="tile-icon" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24">
+
+            <rect x="3"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="14"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="3"
+                  y="14"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="14"
+                  y="14"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+          </svg>
+
+        </div>
+
+        <h2>Matrix</h2>
+
+        <p>
+
+          Explore reported benefits across outcome
+          categories, including mood, communication,
+          companionship, and well-being.
+
+        </p>
+
+        <div class="tile-preview"
+             id="preview-matrix"
+             aria-hidden="true">
+        </div>
+
+        <span class="tile-link">
+
+          Explore Matrix
+
+          <span class="tile-link-arrow"
+                aria-hidden="true">→</span>
+
+        </span>
+
+      </a>
+
+    </section>
+
+
+    <!-- =========================================
+         Research and Statistics Banner
+    ========================================== -->
+
+    <section class="research-banner"
+             aria-label="Research and statistics">
+
+      <div class="research-banner-content">
+
+        <div class="research-icon" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24">
+
+            <path d="M12 7
+                     C9 4 5 4 2 5
+                     V19
+                     C5 18 9 18 12 21Z"/>
+
+            <path d="M12 7
+                     C15 4 19 4 22 5
+                     V19
+                     C19 18 15 18 12 21Z"/>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <h2>
+            Understanding the Research Behind the Data
+          </h2>
+
+          <p>
+
+            Learn about the five research publications,
+            their study populations, research methods,
+            key findings, and how each source contributes
+            to our interactive visualizations.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <a class="home-button home-button-primary"
+         href="statistics.html">
+
+        Explore Statistics
+
+        <span aria-hidden="true">→</span>
+
+      </a>
+
+    </section>
+
+
+    <!-- =========================================
+         Research Interpretation Note
+    ========================================== -->
+
+    <aside class="home-research-note">
+
+      <svg viewBox="0 0 24 24"
+           aria-hidden="true">
+
+        <circle cx="12"
+                cy="12"
+                r="9"/>
+
+        <path d="M12 11v6"/>
+
+        <circle cx="12"
+                cy="7.5"
+                r="0.7"
+                fill="#60a5fa"/>
+
+      </svg>
+
+      <div>
+
+        <strong>Research Note:</strong>
+
+        This website presents information reported
+        in published research. The visualizations
+        support exploration and comparison but do not
+        establish the clinical effectiveness of any
+        particular assistive robot.
+
+      </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         Footer
+    ========================================== -->
+
+    <footer class="home-footer">
+
+      Outcomes of Assistive Robots for Dementia Patients
+
+      <br>
+
+      Interactive Research Visualization Project
+
+    </footer>
+
   </main>
+
 </body>
+
 </html>

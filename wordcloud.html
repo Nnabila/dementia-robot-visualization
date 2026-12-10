@@ -15,7 +15,88 @@
 
   <style>
 
-    /* Main page layout */
+    /* =========================================
+       Dark theme
+    ========================================= */
+
+    body.wordcloud-dark {
+      --wc-background: #0f111a;
+      --wc-card: #17181f;
+      --wc-panel: #11141f;
+      --wc-border: #293344;
+      --wc-heading: #f1f5f9;
+      --wc-text: #b8c5d6;
+      --wc-muted: #94a3b8;
+      --wc-blue: #60a5fa;
+      --wc-purple: #a78bfa;
+      --wc-cyan: #22d3ee;
+
+      min-height: 100vh;
+      margin: 0;
+      color: var(--wc-heading);
+
+      background:
+        radial-gradient(
+          ellipse at top left,
+          rgba(37, 65, 120, 0.13),
+          transparent 45%
+        ),
+        radial-gradient(
+          ellipse at bottom right,
+          rgba(14, 116, 144, 0.08),
+          transparent 40%
+        ),
+        var(--wc-background);
+
+      color-scheme: dark;
+    }
+
+
+    /* =========================================
+       Website navigation
+    ========================================= */
+
+    .wordcloud-dark .site-header {
+      background: rgba(21, 24, 33, 0.97);
+      border-bottom: 1px solid #293344;
+      box-shadow: none;
+    }
+
+    .wordcloud-dark .nav-links a,
+    .wordcloud-dark .dropdown-toggle {
+      color: #e2e8f0;
+    }
+
+    .wordcloud-dark .nav-links a:hover,
+    .wordcloud-dark .dropdown-toggle:hover {
+      color: var(--wc-blue);
+    }
+
+    .wordcloud-dark .dropdown-menu {
+      background: #1b202c;
+      border: 1px solid #303b4e;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .wordcloud-dark .dropdown-menu a:hover {
+      background: #243044;
+      color: var(--wc-blue);
+    }
+
+    .wordcloud-dark .nav-links .dropdown-toggle.wc-active {
+      color: var(--wc-blue);
+      border-bottom: 2px solid var(--wc-purple);
+    }
+
+    .wordcloud-dark .dropdown-menu a[aria-current="page"] {
+      color: var(--wc-blue);
+      font-weight: 600;
+    }
+
+
+    /* =========================================
+       Main page layout
+    ========================================= */
 
     .wordcloud-page {
       max-width: 1200px;
@@ -25,45 +106,110 @@
       box-sizing: border-box;
     }
 
-    /* Introduction section */
+
+    /* =========================================
+       Introduction section
+    ========================================= */
 
     .wc-intro {
+      position: relative;
+      overflow: hidden;
+
       background: linear-gradient(
         135deg,
-        #eef6fc,
-        #f4efff,
-        #eaf7f5
+        #1b2c4b 0%,
+        #172235 55%,
+        #102b35 100%
       );
+
+      border: 1px solid #293b52;
       border-radius: 24px;
       padding: 40px;
       margin-bottom: 28px;
     }
 
+    /* Decorative dotted pattern */
+
+    .wc-intro::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 45%;
+      height: 100%;
+
+      background-image:
+        radial-gradient(
+          rgba(96, 165, 250, 0.25) 1px,
+          transparent 1px
+        );
+
+      background-size: 9px 9px;
+
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black
+      );
+
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black
+      );
+
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .wc-intro > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .wc-eyebrow {
-      color: #6c63ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      color: var(--wc-blue);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       margin: 0 0 12px;
     }
 
+    .wc-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wc-blue);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
+    }
+
     .wc-intro h1 {
-      color: #1f2933;
+      color: var(--wc-heading);
       font-size: clamp(30px, 4vw, 42px);
+      font-weight: 800;
       line-height: 1.2;
+      letter-spacing: -1px;
       margin: 0 0 16px;
     }
 
     .wc-description {
-      color: #52606d;
+      color: #cbd5e1;
       font-size: 16px;
       line-height: 1.7;
       max-width: 800px;
       margin: 0;
     }
 
-    /* Study information tags */
+
+    /* =========================================
+       Study information tags
+    ========================================= */
 
     .wc-tags {
       display: flex;
@@ -73,45 +219,57 @@
     }
 
     .wc-tag {
-      background: rgba(255, 255, 255, 0.85);
-      color: #6059d0;
-      border: 1px solid #e3e0fa;
+      background: rgba(96, 165, 250, 0.09);
+      color: #bfdbfe;
+      border: 1px solid rgba(96, 165, 250, 0.24);
       border-radius: 30px;
       padding: 8px 16px;
       font-size: 13px;
       font-weight: 600;
     }
 
-    /* Visualization card */
+
+    /* =========================================
+       Visualization card
+    ========================================= */
 
     .wc-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: var(--wc-card);
+      border: 1px solid var(--wc-border);
       border-radius: 20px;
       padding: 28px;
       margin-bottom: 28px;
-      box-shadow: 0 8px 24px rgba(31, 41, 51, 0.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     .wc-card h2 {
-      color: #1f2933;
+      color: var(--wc-heading);
       font-size: 24px;
+      font-weight: 700;
       margin: 0 0 8px;
     }
 
     .wc-card-description {
-      color: #64748b;
+      color: var(--wc-text);
       font-size: 14px;
       line-height: 1.6;
       margin: 0 0 24px;
     }
 
-    /* Word Cloud container */
+
+    /* =========================================
+       Word Cloud container
+    ========================================= */
 
     .wc-visualization {
       width: 100%;
       overflow-x: auto;
-      padding: 10px 0;
+      padding: 20px 12px;
+      box-sizing: border-box;
+
+      background: var(--wc-panel);
+      border: 1px solid var(--wc-border);
+      border-radius: 14px;
     }
 
     #my-wordcloud {
@@ -120,21 +278,79 @@
       max-width: 900px;
       margin: 0 auto;
       min-height: 550px;
+      color: var(--wc-text);
     }
 
-    /* Visualization explanation */
+    #my-wordcloud svg {
+      background: transparent;
+    }
+
+
+    /* =========================================
+       Word Cloud search controls
+    ========================================= */
+
+    #my-wordcloud input {
+      background: #1c2230 !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #344258 !important;
+      border-radius: 8px !important;
+      padding: 10px 12px !important;
+      font-size: 13px !important;
+      outline: none;
+      box-sizing: border-box;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    #my-wordcloud input::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    #my-wordcloud input:focus {
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
+    }
+
+    #my-wordcloud button {
+      background: #1c2637 !important;
+      color: #bfdbfe !important;
+      border: 1px solid #344258 !important;
+      border-radius: 8px !important;
+      padding: 9px 14px !important;
+      font-size: 13px !important;
+      font-weight: 600;
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    #my-wordcloud button:hover {
+      background: #263b56 !important;
+      border-color: #60a5fa !important;
+    }
+
+
+    /* =========================================
+       Visualization explanation
+    ========================================= */
 
     .wc-guide {
-      background: #f7f8fc;
-      border: 1px solid #e8eaf2;
+      background: var(--wc-card);
+      border: 1px solid var(--wc-border);
       border-radius: 20px;
       padding: 28px;
       margin-bottom: 28px;
     }
 
     .wc-guide h2 {
-      color: #1f2933;
+      color: var(--wc-heading);
       font-size: 23px;
+      font-weight: 700;
       margin: 0 0 22px;
     }
 
@@ -155,11 +371,32 @@
       height: 42px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: #eae8ff;
-      color: #6c63ff;
+
+      background: rgba(96, 165, 250, 0.08);
+      color: var(--wc-blue);
+      border: 1px solid rgba(96, 165, 250, 0.15);
+
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .wc-guide-item:nth-child(2) .wc-guide-icon {
+      background: rgba(167, 139, 250, 0.08);
+      color: var(--wc-purple);
+      border-color: rgba(167, 139, 250, 0.15);
+    }
+
+    .wc-guide-item:nth-child(3) .wc-guide-icon {
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--wc-cyan);
+      border-color: rgba(34, 211, 238, 0.15);
+    }
+
+    .wc-guide-item:nth-child(4) .wc-guide-icon {
+      background: rgba(96, 165, 250, 0.08);
+      color: var(--wc-blue);
+      border-color: rgba(96, 165, 250, 0.15);
     }
 
     .wc-guide-icon svg {
@@ -173,71 +410,113 @@
     }
 
     .wc-guide-item h3 {
-      color: #1f2933;
+      color: var(--wc-heading);
       font-size: 16px;
       margin: 0 0 6px;
     }
 
     .wc-guide-item p {
-      color: #64748b;
+      color: var(--wc-text);
       font-size: 14px;
       line-height: 1.6;
       margin: 0;
     }
 
-    /* Research interpretation note */
+
+    /* =========================================
+       Research interpretation note
+    ========================================= */
 
     .wc-note {
-      border-top: 1px solid #dfe3eb;
+      background: rgba(96, 165, 250, 0.04);
+      border: 1px solid #293344;
+      border-left: 3px solid var(--wc-blue);
+      border-radius: 10px;
+
       margin-top: 24px;
-      padding-top: 18px;
-      color: #64748b;
+      padding: 16px 18px;
+
+      color: var(--wc-text);
       font-size: 13px;
       line-height: 1.7;
     }
 
-    /* Bottom navigation */
+    .wc-note strong {
+      color: #93c5fd;
+    }
+
+
+    /* =========================================
+       Bottom navigation
+    ========================================= */
 
     .wc-bottom-nav {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
+
       margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--wc-border);
     }
 
     .wc-nav-button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+
       text-decoration: none;
-      color: #6c63ff;
-      background: #ffffff;
-      border: 1px solid #dcd8ff;
+      color: #93c5fd;
+      background: #172131;
+      border: 1px solid #344760;
       border-radius: 10px;
-      padding: 12px 20px;
+
+      padding: 14px 22px;
       font-size: 14px;
       font-weight: 600;
-      transition: background 0.2s ease;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
     .wc-nav-button:hover {
-      background: #f0eeff;
+      background: #23354d;
+      color: #e0efff;
+      border-color: #60a5fa;
+      transform: translateY(-2px);
     }
 
-    /* Active navigation */
+    .wc-nav-button-primary {
+      background: linear-gradient(
+        135deg,
+        #1c3555,
+        #25466e
+      );
 
-    .nav-links .dropdown-toggle.wc-active {
-      color: #6c63ff;
-      border-bottom: 2px solid #6c63ff;
+      border-color: #60a5fa;
+      color: #f1f5f9;
+
+      box-shadow:
+        0 0 18px rgba(96, 165, 250, 0.1);
     }
 
-    .dropdown-menu a[aria-current="page"] {
-      color: #6c63ff;
-      font-weight: 600;
+    .wc-nav-button-primary:hover {
+      background: #2c507c;
+      color: #ffffff;
+
+      box-shadow:
+        0 0 22px rgba(96, 165, 250, 0.2);
     }
 
-    /* Responsive layout */
+
+    /* =========================================
+       Responsive layout
+    ========================================= */
 
     @media (max-width: 768px) {
 
@@ -259,8 +538,27 @@
         grid-template-columns: 1fr;
       }
 
+      .wc-visualization {
+        padding: 14px 8px;
+      }
+
       .wc-bottom-nav {
         justify-content: center;
+      }
+
+      .wc-nav-button {
+        flex: 1;
+        text-align: center;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .wc-nav-button,
+      #my-wordcloud button,
+      #my-wordcloud input {
+        transition: none;
       }
 
     }
@@ -268,7 +566,7 @@
   </style>
 </head>
 
-<body>
+<body class="wordcloud-dark">
 
   <!-- Website navigation -->
 
@@ -446,6 +744,7 @@
           </div>
 
           <div>
+
             <h3>Word Size</h3>
 
             <p>
@@ -453,6 +752,7 @@
               the research texts, while smaller words
               appear less frequently.
             </p>
+
           </div>
 
         </div>
@@ -473,6 +773,7 @@
           </div>
 
           <div>
+
             <h3>Word Color</h3>
 
             <p>
@@ -480,6 +781,7 @@
               particular study. Shared terms appear in
               two or more studies.
             </p>
+
           </div>
 
         </div>
@@ -496,6 +798,7 @@
           </div>
 
           <div>
+
             <h3>Hover for Details</h3>
 
             <p>
@@ -503,6 +806,7 @@
               frequency in each research study and its
               total number of occurrences.
             </p>
+
           </div>
 
         </div>
@@ -520,6 +824,7 @@
           </div>
 
           <div>
+
             <h3>Search and Filter</h3>
 
             <p>
@@ -527,6 +832,7 @@
               terms. Click the legend to show or dim
               individual study categories.
             </p>
+
           </div>
 
         </div>
@@ -560,7 +866,8 @@
         &larr; Back to Home
       </a>
 
-      <a href="bubbles.html" class="wc-nav-button">
+      <a href="bubbles.html"
+         class="wc-nav-button wc-nav-button-primary">
         Explore Bubble Graph &rarr;
       </a>
 
@@ -569,12 +876,11 @@
   </main>
 
 
-  <!-- Updated Word Cloud initialization -->
+  <!-- Word Cloud initialization -->
 
   <script type="module">
 
-    // Request the updated five-study JavaScript version.
-    import { WordCloud } from "./js/WordCloud.js?v=5";
+    import { WordCloud } from "./js/WordCloud.js?v=20261209";
 
     window.addEventListener("DOMContentLoaded", () => {
 
@@ -588,7 +894,7 @@
 
       new WordCloud("#my-wordcloud", {
 
-        // All five research study files
+        // All five original research study files
 
         file1: "./studies/study2015.txt",
         file2: "./studies/study2018.txt",
@@ -606,17 +912,17 @@
 
         labelBoth: "Shared Terms",
 
-        // Individual study colors
+        // Updated colors for the dark theme
 
         colors: [
-          "#1f77b4", // 2015 - Blue
-          "#ff7f0e", // 2018 - Orange
-          "#2ca02c", // 2021 - Green
-          "#d62728", // 2022 - Red
-          "#9467bd"  // 2024 - Purple
+          "#60a5fa", // 2015 - Blue
+          "#fb923c", // 2018 - Orange
+          "#34d399", // 2021 - Green
+          "#f87171", // 2022 - Red
+          "#a78bfa"  // 2024 - Purple
         ],
 
-        // Visualization dimensions
+        // Original visualization dimensions
 
         width: cloudWidth,
         height: 550,
