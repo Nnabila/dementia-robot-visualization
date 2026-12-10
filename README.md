@@ -12,7 +12,7 @@ The landing page introduces the project and links to the rest of the site. A sho
 
 ### Word Cloud (`wordcloud.html`)
 
-The word cloud shows terms that appear often in the five study texts. Larger words occur more often. Color marks which study a word belongs to: blue for 2015, orange for 2018, green for 2021, red for 2022, and purple for 2024. Words that appear in more than one study are drawn as shared terms.
+The word cloud shows terms that appear often in the five study texts. Larger words occur more often. Color marks which study a word belongs to. Words that appear in more than one study are drawn as shared terms.
 
 You can search for a word, hover a word to see its count in each study and its total, and click the legend to show or dim a study. The page notes that a frequent word is a frequent word in the texts, not proof of a clinical benefit, and that longer papers can contribute more words. The cloud reads cleaned text from `studies/study2015.txt` through `studies/study2024.txt` and shows up to 150 words.
 
