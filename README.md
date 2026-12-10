@@ -2,7 +2,7 @@
 
 Interactive visualizations of published research on assistive robots for people living with dementia. The site is an ICS 484/684 final project.
 
-The website helps a reader compare five papers from 2015 to 2024 without reading every study first. Those papers ask different questions: some review many earlier studies, some test a robot with care-home residents, and one interviews care staff. The pages show the language the papers use, how many people each paper counted, which everyday benefits were reported for inexpensive robotic pets, and a plain-language summary of the methods and findings.
+The website helps a reader compare five papers from 2015 to 2024 without reading every study first. Those papers ask different questions: some review many earlier studies, some test a robot with care-home residents, and one interviews care staff. The pages show the words the papers use, how many people each paper counted, which everyday benefits were reported for inexpensive robotic pets, and a plain-language summary of the methods and findings.
 
 ## Pages
 
@@ -36,15 +36,15 @@ Rigaud and colleagues interviewed care staff, so the dementia count is zero. The
 
 The matrix copies Table 2 from Koh and colleagues (2021), a review of Joy for All robotic cats and dogs. Nine study entries run across the columns. Four outcome rows run down the grid: mood and feelings, talking with others, companionship, and overall well-being. A check mark means that study reported a benefit. A dash means the review did not mark a benefit there. It does not mean the robot caused harm. The full table has 17 check marks.
 
-Filters narrow the grid by study, outcome, sort order, and whether a cell is a check mark or a dash. Hovering highlights a row and column. Choosing a cell, or picking one from the list, shows that study and outcome in words. Reset clears the filters. Download PNG saves the current view. A summary below the grid counts check marks in each outcome across the full table, even when filters are on. The counts describe what the table marks. They are not effect sizes or a rating of study quality.
+Filters narrow the grid by study, outcome, sort order, and whether a cell is a check mark or a dash. Hovering highlights a row and column. Choosing a cell, or picking one from the list, shows that study and outcome in words. Reset clears the filters. Download PNG saves the current view. A summary below the grid counts check marks in each outcome across the full table, even when filters are on. The counts describe what the table marks, and they are not effect sizes or a rating of study quality.
 
 ### Statistics (`statistics.html`)
 
 The statistics page explains the five papers in everyday language and shows how each one feeds the other pages.
 
 - Three cards at the top describe the word cloud, bubble graph, and matrix.
-- Jump links scroll to each paper. The bar stays visible under the site header while you scroll.
-- A bar chart repeats the bubble-graph counts. The lighter bar is everyone counted. The darker bar is people with dementia.
+- Jump links scroll to each paper, and the bar stays visible under the site header while you scroll.
+- A bar chart repeats the bubble-graph counts. The lighter bar means is everyone counted, and the darker bar is people with dementia.
 - Each paper has a short summary, the published citation, key numbers, one paragraph on how the research was done, and a list of what stood out.
 - Koh and colleagues’ section includes the results table used by the matrix and a bar chart of how many of the nine studies reported each benefit.
 
